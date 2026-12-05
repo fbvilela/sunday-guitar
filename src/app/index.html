@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>{{TITLE}}</title>
+    <style>
+{{CSS}}
+    </style>
+  </head>
+  <body data-set="{{SET_ID}}">
+    <button id="menu" aria-label="Set list">☰</button>
+    <div id="scrim"></div>
+    <nav id="drawer" hidden>
+      <h2>{{TITLE}}</h2>
+      <ol id="setlist"></ol>
+      <div class="tools">
+        <button id="smaller" aria-label="Smaller text">A−</button>
+        <button id="bigger" aria-label="Bigger text">A+</button>
+        <button id="fullscreen">Full screen</button>
+      </div>
+    </nav>
+    <main id="main"></main>
+    <script type="application/json" id="songs">{{SONGS}}</script>
+    <script>
+{{JS}}
+    </script>
+  </body>
+</html>
