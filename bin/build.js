@@ -1,5 +1,6 @@
 // Build a single self-contained HTML set list from a folder of chart PDFs.
-// Usage: node bin/build.js "<folder>" [--out dist/<name>.html]
+// Usage: node bin/build.js "<folder>" [--out dist/<name>.html] [--json]
+//   --json also writes the parsed song model next to the HTML (debugging).
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -52,5 +53,5 @@ const html = template
 
 await fs.mkdir(path.dirname(out), { recursive: true });
 await fs.writeFile(out, html);
-await fs.writeFile(out.replace(/\.html$/, '.json'), JSON.stringify(songs, null, 2));
+if (args.includes('--json')) await fs.writeFile(out.replace(/\.html$/, '.json'), JSON.stringify(songs, null, 2));
 console.log(`\nWrote ${out}`);

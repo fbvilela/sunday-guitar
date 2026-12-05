@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>next sunday</title>
+    <style>
+:root {
+  --size: 22px;
+  --paper: #ffffff;
+  --ink: #111111;
+  --muted: #666666;
+  --line: #d9d9d9;
+  --chord: #111111;
+  --accent: #1f5fbf;
+  --capo-bg: #1f5fbf;
+  --capo-ink: #ffffff;
+  --drawer: #f4f4f2;
+  --head-bg: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+main {
+  padding: 0 0 40vh;
+}
+
+/* ---------- song ---------- */
+.song {
+  border-bottom: 6px solid var(--line);
+  padding-bottom: 2.5em;
+}
+
+.song-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--head-bg);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 16px 10px 68px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  font-size: 18px;
+  min-height: 64px;
+}
+
+.song-head .title {
+  font-weight: 700;
+  font-size: 22px;
+  flex: 1 1 auto;
+}
+
+.keys {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.key {
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.key small {
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--muted);
+  margin-right: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+select.shape {
+  font: inherit;
+  font-size: 17px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.capo {
+  background: var(--capo-bg);
+  color: var(--capo-ink);
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 20px;
+}
+
+
+.playing {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.warn {
+  color: #b00020;
+}
+
+.metas {
+  padding: 10px 16px 0;
+  font-size: 0.62em;
+  color: var(--muted);
+}
+
+.meta .b {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.meta span + span {
+  margin-left: 0.4em;
+}
+
+.body {
+  padding: 0 16px;
+}
+
+.section {
+  font-size: 1em;
+  font-weight: 700;
+  margin: 1.4em 0 0.4em;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.badge {
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  padding: 0 0.3em;
+  font-size: 0.75em;
+  min-width: 1.6em;
+  text-align: center;
+}
+
+.note {
+  font-size: 0.8em;
+  font-style: italic;
+  color: var(--muted);
+  text-align: right;
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin: 0.15em 0;
+  line-height: 1.2;
+}
+
+.line.pair {
+  margin-top: 0.45em;
+}
+
+.seg {
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.ch {
+  font-weight: 700;
+  color: var(--chord);
+  white-space: pre;
+  padding-right: 0.3em;
+}
+
+.ly {
+  white-space: pre;
+}
+
+.chord sup,
+.meta sup {
+  font-size: 0.72em;
+  line-height: 0;
+}
+
+/* ---------- menu + drawer ---------- */
+#menu {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 20;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1;
+}
+
+#scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 14;
+  background: rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+#drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 15;
+  width: min(340px, 85vw);
+  background: var(--drawer);
+  border-right: 1px solid var(--line);
+  transform: translateX(-105%);
+  transition: transform 0.22s ease;
+  display: flex;
+  flex-direction: column;
+  padding: 66px 0 16px;
+}
+
+.drawer-open #drawer {
+  transform: none;
+}
+
+.drawer-open #scrim {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#drawer h2 {
+  margin: 0 16px 8px;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+#setlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  flex: 1;
+}
+
+#setlist li {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--line);
+  background: var(--drawer);
+}
+
+#setlist li.dragging {
+  background: var(--paper);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  position: relative;
+  z-index: 1;
+}
+
+.jump {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.6em 1fr;
+  grid-template-rows: auto auto;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  padding: 12px 8px 12px 16px;
+  gap: 2px 6px;
+}
+
+.jump .n {
+  grid-row: span 2;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.jump .t {
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.jump .k {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.handle {
+  width: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: var(--muted);
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.tools {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px 0;
+}
+
+.tools button {
+  flex: 1;
+  font: inherit;
+  font-size: 16px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+    </style>
+  </head>
+  <body data-set="next-sunday">
+    <button id="menu" aria-label="Set list">☰</button>
+    <div id="scrim"></div>
+    <nav id="drawer" hidden>
+      <h2>next sunday</h2>
+      <ol id="setlist"></ol>
+      <div class="tools">
+        <button id="smaller" aria-label="Smaller text">A−</button>
+        <button id="bigger" aria-label="Bigger text">A+</button>
+        <button id="fullscreen">Full screen</button>
+      </div>
+    </nav>
+    <main id="main"></main>
+    <script type="application/json" id="songs">[{"id":"95d6270dbc","file":"All Hail King Jesus - SongSelect Chart in E.pdf","title":"All Hail King Jesus","header":[[{"text":"Jeremy Riddle | Peter Mattis | Ran Jackson | Steffany Gretzinger"}],[{"text":"(based on the recording by Jeremy Riddle)"}],[{"text":"Key -","bold":true},{"text":"E","bold":true},{"text":"|","bold":true},{"text":"Tempo - 74 | Time - 4/4","bold":true}]],"key":"E","lyricSize":14.1,"family":"Verdana","blocks":[{"type":"heading","badge":null,"text":"VERSE 1"},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"E","lyric":"     There was a moment when the lights went out"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"C#m","lyric":"          When death had claimed its victory"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"B","lyric":"     The King of Love had given up His life"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"A","lyric":"     The darkest day in history"}]},{"type":"heading","badge":null,"text":"VERSE 2"},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"E","lyric":"     There on a cross they made for sinners"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"C#m","lyric":"          For every curse His blood atoned"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"B","lyric":"     One final breath and it was finished"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"A","lyric":"     But not the end we could have known"}]},{"type":"heading","badge":null,"text":"PRE-CHORUS 1"},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"For the "},{"x":4.7,"chord":"F#m","lyric":"earth be - "},{"x":9.2,"chord":"C#m","lyric":"gan    to "},{"x":13,"chord":"B","lyric":"shake      and the "},{"x":20.4,"chord":"E","lyric":"veil "},{"x":22.4,"chord":"E/G#","lyric":"was "},{"x":26,"chord":"A","lyric":"torn"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"What "},{"x":3.9,"chord":"F#m","lyric":"sacri - "},{"x":7.2,"chord":"C#m","lyric":"fice    was "},{"x":11.6,"chord":"B","lyric":"made      as the "},{"x":18.3,"chord":"E","lyric":"heav - "},{"x":21.2,"chord":"E/G#","lyric":"ens "},{"x":24.8,"chord":"A","lyric":"roared"}]},{"type":"heading","badge":null,"text":"CHORUS 1A"},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"E","lyric":"     All hail King "},{"x":8.1,"chord":"Esus","lyric":"Jesus"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"E","lyric":"     All hail the "},{"x":7.6,"chord":"Esus","lyric":"Lord of "},{"x":11.1,"chord":"E/G#","lyric":"Heaven and earth"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"C#m","lyric":"          All hail King "},{"x":9.6,"chord":"A","lyric":"Jesus"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"(1.)"},{"x":3.3,"chord":"E/G#","lyric":"           All hail the "},{"x":11.3,"chord":"B","lyric":"Savior of the "},{"x":16.8,"chord":"E","lyric":"world"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"(2.)"},{"x":3.3,"chord":"E/G#","lyric":"           All hail the "},{"x":11.3,"chord":"B","lyric":"Savior of the "},{"x":16.8,"chord":"C#m","lyric":"world"},{"x":19.8,"chord":"(To Ch 1b)"}]},{"type":"heading","badge":null,"text":"TURNAROUND"},{"type":"line","kind":"chords","segments":[{"x":1.5,"chord":"|"},{"x":2.5,"chord":"E"},{"x":7.2,"chord":"|"},{"x":8.2,"chord":"Esus"},{"x":13.2,"chord":"|"},{"x":14.2,"chord":"E"},{"x":18.9,"chord":"|"},{"x":19.9,"chord":"Esus"},{"x":24.9,"chord":"|"}]},{"type":"break"},{"type":"heading","badge":null,"text":"VERSE 3"},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"E","lyric":"     There was a moment when the sky lit up"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"C#m","lyric":"          A flash of light breaking through"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"B","lyric":"     When all was lost, He crossed eternity"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"A","lyric":"     The King of life was on the move"}]},{"type":"heading","badge":null,"text":"PRE-CHORUS 2"},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"For in a "},{"x":4.9,"chord":"F#m","lyric":"dark "},{"x":7.8,"chord":"C#m","lyric":"cold "},{"x":11,"chord":"B","lyric":"tomb      where our "},{"x":19.2,"chord":"E","lyric":"Lord "},{"x":21.5,"chord":"E/G#","lyric":"was "},{"x":25.1,"chord":"A","lyric":"laid"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"One mi - "},{"x":5.3,"chord":"F#m","lyric":"racu - "},{"x":8.6,"chord":"C#m","lyric":"lous "},{"x":11.8,"chord":"B","lyric":"breath      and we're for - "},{"x":22.4,"chord":"E","lyric":"ev - "},{"x":24.3,"chord":"E/G#","lyric":"er "},{"x":27.9,"chord":"A","lyric":"changed"},{"x":32.1,"chord":"(To Chorus 1A)"}]},{"type":"heading","badge":null,"text":"CHORUS 1B"},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"C#m","lyric":"          All hail King "},{"x":9.6,"chord":"A","lyric":"Jesus"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"E","lyric":"     All hail the "},{"x":7.6,"chord":"B","lyric":"Lord of Heaven and earth"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"C#m","lyric":"          All hail King "},{"x":9.6,"chord":"A","lyric":"Jesus"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"E/G#","lyric":"           All hail the "},{"x":9.5,"chord":"A","lyric":"Savior of the "},{"x":15,"chord":"B","lyric":"world"}]},{"type":"heading","badge":null,"text":"INSTRUMENTAL"},{"type":"line","kind":"chords","segments":[{"x":1.5,"chord":"|"},{"x":2.2,"chord":"B"},{"x":4.2,"chord":"C#m"},{"x":7.7,"chord":"|"},{"x":8.4,"chord":"A"},{"x":9.6,"chord":"."},{"x":10.4,"chord":"E"},{"x":11.8,"chord":"E/G#"},{"x":14.8,"chord":"|"},{"x":15.6,"chord":"B"},{"x":17.6,"chord":"C#m"},{"x":21,"chord":"|"},{"x":21.8,"chord":"A"},{"x":23,"chord":"."},{"x":23.8,"chord":"E"},{"x":25.2,"chord":"E/G#"},{"x":28.2,"chord":"|"}]},{"type":"heading","badge":null,"text":"BRIDGE"},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"Let "},{"x":3,"chord":"B","lyric":"ev'ry "},{"x":5.8,"chord":"C#m","lyric":"knee come "},{"x":10.9,"chord":"A","lyric":"bow before the "},{"x":17.2,"chord":"E","lyric":"King of "},{"x":20.4,"chord":"E/G#","lyric":"Kings"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"Let "},{"x":3,"chord":"B","lyric":"ev'ry "},{"x":5.8,"chord":"C#m","lyric":"tongue con - "},{"x":11.2,"chord":"A","lyric":"fess that He is "},{"x":17.3,"chord":"E","lyric":"Lord"},{"x":19.6,"chord":"E/G#"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"Lift "},{"x":3,"chord":"N.C.","lyric":"up     your shout let us join with all of Heaven"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"Singing "},{"x":4.8,"chord":"B","lyric":"Ho "},{"x":7,"chord":"C#m","lyric":"- "},{"x":10.5,"chord":"A","lyric":"ly "},{"x":12.6,"chord":"E"},{"x":14.3,"chord":"E/G#","lyric":"singing "},{"x":17.5,"chord":"B","lyric":"Ho "},{"x":19.7,"chord":"C#m","lyric":"- "},{"x":23.2,"chord":"A","lyric":"ly"},{"x":25.3,"chord":"E"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"E/G#","lyric":"Cry     out "},{"x":6.1,"chord":"B","lyric":"Ho "},{"x":8.3,"chord":"C#m","lyric":"- "},{"x":11.8,"chord":"A","lyric":"ly "},{"x":13.9,"chord":"E"},{"x":15.6,"chord":"E/G#","lyric":"singing "},{"x":18.8,"chord":"B","lyric":"Ho "},{"x":21,"chord":"C#m","lyric":"- "},{"x":24.5,"chord":"A","lyric":"ly"}]},{"type":"heading","badge":null,"text":"CHORUS 1A"},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"E","lyric":"     All hail King "},{"x":8.1,"chord":"Esus","lyric":"Jesus"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"E","lyric":"     All hail the "},{"x":7.6,"chord":"Esus","lyric":"Lord of Heaven and earth"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"C#m","lyric":"          All hail King "},{"x":9.6,"chord":"A","lyric":"Jesus"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"E/G#","lyric":"           All hail the "},{"x":9.5,"chord":"B","lyric":"Savior of the "},{"x":15,"chord":"E","lyric":"world"}]},{"type":"break"},{"type":"heading","badge":null,"text":"TURNAROUND"},{"type":"line","kind":"chords","segments":[{"x":1.5,"chord":"|"},{"x":2.5,"chord":"E"},{"x":7.2,"chord":"|"},{"x":8.2,"chord":"Esus"},{"x":13.2,"chord":"|"},{"x":14.2,"chord":"E"},{"x":18.9,"chord":"|"},{"x":19.9,"chord":"Esus"},{"x":24.9,"chord":"|"}]},{"type":"heading","badge":null,"text":"CHORUS 2"},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"E","lyric":"     All hail King "},{"x":8.1,"chord":"Esus","lyric":"Jesus "},{"x":12.5,"chord":"E","lyric":"     all hail King "},{"x":19,"chord":"Esus","lyric":"Jesus"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"E","lyric":"     All hail King "},{"x":8.1,"chord":"Esus","lyric":"Jesus "},{"x":12.5,"chord":"E","lyric":"     all hail King "},{"x":19,"chord":"Esus","lyric":"Jesus"}]},{"type":"heading","badge":null,"text":"CHORUS 1C"},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"A","lyric":"     All hail King "},{"x":8.2,"chord":"B","lyric":"Jesus"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"C#m","lyric":"          All hail the "},{"x":9.1,"chord":"E/G#","lyric":"Lord    of Heaven and earth"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"A","lyric":"     All hail King "},{"x":8.2,"chord":"B","lyric":"Jesus"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"C#m","lyric":"          All hail the "},{"x":9.1,"chord":"E/G#","lyric":"Savior of the "},{"x":14.8,"chord":"A","lyric":"world"}]},{"type":"heading","badge":null,"text":"OUTRO"},{"type":"line","kind":"chords","segments":[{"x":1.5,"chord":"||:"},{"x":3.2,"chord":"A"},{"x":8.1,"chord":"|"},{"x":9.1,"chord":"B"},{"x":13.9,"chord":"|"},{"x":14.9,"chord":"C#m"},{"x":20.9,"chord":"|"},{"x":21.9,"chord":"E/G#"},{"x":28,"chord":":||"}]}]},{"id":"30971032b7","file":"Alleluia - SongSelect Chart in E.pdf","title":"Alleluia","header":[[{"text":"C hris Quilala | Ian McIntosh | Jeffrey Kunde | Jeremy Riddle"}],[{"text":"Key -","bold":true},{"text":"E","bold":true},{"text":"|","bold":true},{"text":"Tempo - 70 | Time - 4/4","bold":true}]],"key":"E","lyricSize":15,"family":"Verdana","blocks":[{"type":"heading","badge":null,"text":"INTRO / TURNAROUND"},{"type":"line","kind":"chords","segments":[{"x":1.5,"chord":"|"},{"x":2.5,"chord":"E5"},{"x":6.6,"chord":"|"},{"x":7.6,"chord":"Esus"},{"x":12,"chord":"|"},{"x":13,"chord":"E5"},{"x":17.1,"chord":"|"},{"x":18.1,"chord":"Esus"},{"x":22.5,"chord":"|"}]},{"type":"heading","badge":null,"text":"VERSE 1"},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"E5","lyric":"Father we have "},{"x":8,"chord":"Esus","lyric":"come to bow "},{"x":13.4,"chord":"C#m","lyric":"down "},{"x":17,"chord":"B(4)","lyric":"in "},{"x":20.2,"chord":"A2(no3)","lyric":"worship"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"E5","lyric":"Lifting up our "},{"x":7.2,"chord":"Esus","lyric":"hearts we bow "},{"x":13.3,"chord":"C#m","lyric":"down "},{"x":16.8,"chord":"B(4)","lyric":"in "},{"x":20.1,"chord":"A2(no3)","lyric":"praise"}]},{"type":"heading","badge":null,"text":"CHORUS 1"},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"A2(no3)","lyric":"Alle         - "},{"x":6.6,"chord":"E","lyric":"lu - "},{"x":8.9,"chord":"B","lyric":"ia "},{"x":12.1,"chord":"A2(no3)","lyric":"Lover "},{"x":16.8,"chord":"E","lyric":"of my "},{"x":19.5,"chord":"B","lyric":"soul"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"A2(no3)","lyric":"Alle         - "},{"x":6.6,"chord":"E","lyric":"lu - "},{"x":8.9,"chord":"B","lyric":"ia    with all of "},{"x":15.2,"chord":"F#m","lyric":"heaven "},{"x":19.3,"chord":"E/G#","lyric":"we      are sing - "},{"x":26.5,"chord":"B","lyric":"ing"},{"x":28.3,"chord":"(To Turn. / Ch. 1)"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"With all of "},{"x":5.9,"chord":"F#m","lyric":"heaven "},{"x":10,"chord":"E/G#","lyric":"we      are sing - "},{"x":17.2,"chord":"B","lyric":"ing"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"With all of "},{"x":5.9,"chord":"F#m","lyric":"heaven "},{"x":10,"chord":"E/G#","lyric":"we      are sing - "},{"x":17.2,"chord":"B5","lyric":"ing"}]},{"type":"heading","badge":null,"text":"VERSE 2"},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"E5","lyric":"Bright and morning "},{"x":9.6,"chord":"Esus","lyric":"star Your eyes "},{"x":16.3,"chord":"C#m","lyric":"blaze "},{"x":19.9,"chord":"B(4)","lyric":"like "},{"x":23.1,"chord":"A2(no3)","lyric":"fire"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"E5","lyric":"Shining like the "},{"x":8.2,"chord":"Esus","lyric":"sun   You're our "},{"x":15,"chord":"C#m","lyric":"one "},{"x":18.6,"chord":"B(4)","lyric":"de      - "},{"x":22.2,"chord":"A2(no3)","lyric":"sire"}]},{"type":"heading","badge":null,"text":"INSTRUMENTAL"},{"type":"line","kind":"chords","segments":[{"x":1.5,"chord":"||:"},{"x":3.2,"chord":"A"},{"x":5.3,"chord":"E"},{"x":7.2,"chord":"|"},{"x":8.2,"chord":"B"},{"x":10.2,"chord":"C#m"},{"x":13.2,"chord":"(B)"},{"x":15.2,"chord":":||"}]},{"type":"heading","badge":null,"text":"BRIDGE"},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"A","lyric":"All the angels "},{"x":7.3,"chord":"E","lyric":"cry out "},{"x":10.4,"chord":"B","lyric":"holy is the "},{"x":14.9,"chord":"C#m","lyric":"Lord ("},{"x":18,"chord":"B","lyric":"God)"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"A","lyric":"All the earth re - "},{"x":8.6,"chord":"E","lyric":"plies "},{"x":10.7,"chord":"B","lyric":"holy are "},{"x":14.3,"chord":"C#m","lyric":"You"},{"x":17.6,"chord":"B"},{"x":19.1,"chord":"(A2)"},{"x":21.9,"chord":"(Last x)"}]},{"type":"heading","badge":null,"text":"CHORUS 2"},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"A","lyric":"    Alleluia "},{"x":6.6,"chord":"B","lyric":"    alleluia"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"A/C#","lyric":"          Alleluia "},{"x":8.4,"chord":"B","lyric":"holy are "},{"x":12,"chord":"E/G#","lyric":"You"}]}]},{"id":"6bd5466dfd","file":"Angels (Glory To God)-Phil Wickham-Angels (Glory To God).G.7.pdf","title":"Angels (Glory To God)","header":[[{"text":"Phil Wickham"},{"text":"Key:","bold":true},{"text":"G"},{"text":"Tempo:","bold":true},{"text":"118"},{"text":"Time:","bold":true},{"text":"4/4"}],[{"text":"I","sup":"2","bold":true},{"text":"V1","bold":true},{"text":"C","bold":true},{"text":"Vp","bold":true},{"text":"V2","bold":true},{"text":"C","sup":"2","bold":true},{"text":"It","bold":true},{"text":"B","bold":true},{"text":"V3","bold":true},{"text":"C","sup":"2","bold":true},{"text":"B","sup":"2","bold":true},{"text":"O","sup":"2","bold":true}]],"key":"G","lyricSize":13.6,"family":"OpenSans","blocks":[{"type":"heading","badge":"I","text":"INTRO"},{"type":"note","text":"All in"},{"type":"note","text":"Snare groove, no Cymbals"},{"type":"line","kind":"chords","segments":[{"x":0,"chord":"G"}]},{"type":"heading","badge":"I","text":"INTRO"},{"type":"line","kind":"chords","segments":[{"x":0,"chord":"G"}]},{"type":"heading","badge":"V1","text":"VERSE 1"},{"type":"note","text":"Bar 1: Acoustic Guitar & Perc only"},{"type":"note","text":"Bar 5: Drums in, Snare groove"},{"type":"note","text":"Bar 7: Bass & Piano in"},{"type":"line","kind":"pair","segments":[{"x":0,"chord":"G","lyric":"Angels we have heard on high"}]},{"type":"line","kind":"pair","segments":[{"x":0,"lyric":"Sweetly singing o'er the plains"},{"x":10.6,"chord":"G5"}]},{"type":"line","kind":"pair","segments":[{"x":0,"chord":"G","lyric":"And the mountains in reply"}]},{"type":"line","kind":"pair","segments":[{"x":0,"chord":"Em7","lyric":"Echo "},{"x":2,"chord":"D","lyric":"ing their joyous "},{"x":8,"chord":"C2","lyric":"strains"}]},{"type":"heading","badge":"C","text":"CHORUS"},{"type":"note","text":"Full Snare groove, no Cymbals"},{"type":"line","kind":"pair","segments":[{"x":0,"chord":"Em7","lyric":"Glo - "},{"x":2,"chord":"C2","lyric":"  - "},{"x":3,"chord":"G","lyric":" -"},{"x":3.7,"chord":"D","lyric":"ria"}]},{"type":"line","kind":"pair","segments":[{"x":0,"chord":"G/B","lyric":"In    ex"},{"x":2.6,"chord":"C2","lyric":"celsis "},{"x":5,"chord":"Dsus4","lyric":"De - "},{"x":7.2,"chord":"D","lyric":"o"}]},{"type":"heading","badge":"Vp","text":"VAMP"},{"type":"note","text":"2 bar Vamp"},{"type":"line","kind":"chords","segments":[{"x":0,"chord":"G"}]},{"type":"heading","badge":"V2","text":"VERSE 2"},{"type":"note","text":"Bar 1: Bass & Keys out, back on bar 7"},{"type":"line","kind":"pair","segments":[{"x":0,"chord":"G","lyric":"Shepherds why this jubilee"}]},{"type":"line","kind":"pair","segments":[{"x":0,"lyric":"Why your joyous strains prolong"},{"x":11.4,"chord":"G5"}]},{"type":"break"},{"type":"line","kind":"pair","segments":[{"x":0,"chord":"G","lyric":"What the gladsome tidings be"}]},{"type":"line","kind":"pair","segments":[{"x":0,"chord":"Em7","lyric":"Which inspire your "},{"x":7.1,"chord":"D","lyric":"heav'nly "},{"x":10.4,"chord":"C2","lyric":"song"}]},{"type":"heading","badge":"C","text":"CHORUS"},{"type":"note","text":"Full Snare groove, no Cymbals"},{"type":"line","kind":"pair","segments":[{"x":0,"chord":"Em7","lyric":"Glo - "},{"x":2,"chord":"C2","lyric":"  - "},{"x":3,"chord":"G","lyric":" -"},{"x":3.7,"chord":"D","lyric":"ria"}]},{"type":"line","kind":"pair","segments":[{"x":0,"chord":"G/B","lyric":"In    ex"},{"x":2.6,"chord":"C2","lyric":"celsis "},{"x":5,"chord":"Dsus4","lyric":"De - "},{"x":7.2,"chord":"D","lyric":"o"}]},{"type":"heading","badge":"C","text":"CHORUS"},{"type":"line","kind":"pair","segments":[{"x":0,"chord":"Em7","lyric":"Glo - "},{"x":2,"chord":"C2","lyric":"  - "},{"x":3,"chord":"G","lyric":" -"},{"x":3.7,"chord":"D","lyric":"ria"}]},{"type":"line","kind":"pair","segments":[{"x":0,"chord":"G/B","lyric":"In    ex"},{"x":2.6,"chord":"C2","lyric":"celsis "},{"x":5,"chord":"Dsus4","lyric":"De - "},{"x":7.2,"chord":"D","lyric":"o"}]},{"type":"heading","badge":"It","text":"INTERLUDE"},{"type":"line","kind":"chords","segments":[{"x":0,"chord":"G"}]},{"type":"heading","badge":"B","text":"BRIDGE"},{"type":"line","kind":"pair","segments":[{"x":0,"lyric":"Glory to "},{"x":3,"chord":"Em7","lyric":"God"}]},{"type":"line","kind":"pair","segments":[{"x":0,"lyric":"Glory to "},{"x":3,"chord":"C2","lyric":"God"}]},{"type":"line","kind":"pair","segments":[{"x":0,"lyric":"Glory to "},{"x":3,"chord":"G","lyric":"God in the highest fo"},{"x":10.6,"chord":"D","lyric":"rever"}]},{"type":"line","kind":"pair","segments":[{"x":0,"lyric":"For all He has "},{"x":5,"chord":"Em7","lyric":"done"}]},{"type":"line","kind":"pair","segments":[{"x":0,"lyric":"His unfailing "},{"x":4.6,"chord":"C2","lyric":"love"}]},{"type":"line","kind":"pair","segments":[{"x":0,"lyric":"Glory to "},{"x":3,"chord":"G","lyric":"God in the highest fo"},{"x":10.6,"chord":"D","lyric":"rever"}]},{"type":"break"},{"type":"heading","badge":"V3","text":"VERSE 3"},{"type":"note","text":"Bar 1: Acoustic & Piano only"},{"type":"note","text":"Bar 5: Add Layers slowly"},{"type":"line","kind":"pair","segments":[{"x":0,"chord":"G","lyric":"Come to Bethlehem and see"}]},{"type":"line","kind":"pair","segments":[{"x":0,"lyric":"Him whose birth the angels sing"},{"x":11.3,"chord":"G5"}]},{"type":"line","kind":"pair","segments":[{"x":0,"chord":"G/B","lyric":"Come adore on "},{"x":5.9,"chord":"C","lyric":"bended knee"}]},{"type":"line","kind":"pair","segments":[{"x":0,"chord":"Em7","lyric":"Christ the Lord the"}]},{"type":"line","kind":"pair","segments":[{"x":0,"chord":"D","lyric":"Newborn "},{"x":3.3,"chord":"C","lyric":"   King"},{"x":5.7,"chord":"Csus2"}]},{"type":"heading","badge":"C","text":"CHORUS"},{"type":"note","text":"Drums only"},{"type":"note","text":"Tom + Snare groove, half-time feel"},{"type":"line","kind":"lyrics","segments":[{"x":0,"lyric":"Gloria in excelsis Deo"}]},{"type":"heading","badge":"C","text":"CHORUS"},{"type":"note","text":"Driving in quarter notes"},{"type":"line","kind":"pair","segments":[{"x":0,"chord":"Em7","lyric":"Glo - "},{"x":2,"chord":"C2","lyric":"  - "},{"x":3,"chord":"G","lyric":" -"},{"x":3.7,"chord":"D","lyric":"ria"}]},{"type":"line","kind":"pair","segments":[{"x":0,"chord":"G/B","lyric":"In    ex"},{"x":2.6,"chord":"C2","lyric":"celsis "},{"x":5,"chord":"Dsus4","lyric":"De - "},{"x":7.2,"chord":"D","lyric":" -"},{"x":7.9,"chord":"G","lyric":"o"}]},{"type":"heading","badge":"B","text":"BRIDGE"},{"type":"note","text":"Full Snare groove"},{"type":"line","kind":"pair","segments":[{"x":0,"lyric":"Glory to "},{"x":3,"chord":"Em7","lyric":"God"}]},{"type":"line","kind":"pair","segments":[{"x":0,"lyric":"Glory to "},{"x":3,"chord":"C2","lyric":"God"}]},{"type":"line","kind":"pair","segments":[{"x":0,"lyric":"Glory to "},{"x":3,"chord":"G","lyric":"God in the highest fo"},{"x":10.6,"chord":"D","lyric":"rever"}]},{"type":"line","kind":"pair","segments":[{"x":0,"lyric":"For all He has "},{"x":5,"chord":"Em7","lyric":"done"}]},{"type":"line","kind":"pair","segments":[{"x":0,"lyric":"His unfailing "},{"x":4.6,"chord":"C2","lyric":"love"}]},{"type":"break"},{"type":"line","kind":"pair","segments":[{"x":0,"lyric":"Glory to "},{"x":3,"chord":"G","lyric":"God in the highest fo"},{"x":10.6,"chord":"D","lyric":"rever"}]},{"type":"heading","badge":"B","text":"BRIDGE"},{"type":"line","kind":"pair","segments":[{"x":0,"lyric":"Glory to "},{"x":3,"chord":"Em7","lyric":"God"}]},{"type":"line","kind":"pair","segments":[{"x":0,"lyric":"Glory to "},{"x":3,"chord":"C2","lyric":"God"}]},{"type":"line","kind":"pair","segments":[{"x":0,"lyric":"Glory to "},{"x":3,"chord":"G","lyric":"God in the highest fo"},{"x":10.6,"chord":"D","lyric":"rever"}]},{"type":"line","kind":"pair","segments":[{"x":0,"lyric":"For all He has "},{"x":5,"chord":"Em7","lyric":"done"}]},{"type":"line","kind":"pair","segments":[{"x":0,"lyric":"His unfailing "},{"x":4.6,"chord":"C2","lyric":"love"}]},{"type":"line","kind":"pair","segments":[{"x":0,"lyric":"Glory to "},{"x":3,"chord":"G","lyric":"God in the highest fo"},{"x":10.6,"chord":"D","lyric":"rever"}]},{"type":"heading","badge":"O","text":"OUTRO"},{"type":"note","text":"Bass out"},{"type":"line","kind":"pair","segments":[{"x":0.2,"chord":"G","lyric":"   Gloria gloria"}]},{"type":"line","kind":"lyrics","segments":[{"x":0,"lyric":"Glory to God in the highest"}]},{"type":"heading","badge":"O","text":"OUTRO"},{"type":"note","text":"Bass detail on every beat 3"},{"type":"line","kind":"pair","segments":[{"x":0.2,"chord":"G","lyric":"   Gloria gloria"}]},{"type":"line","kind":"lyrics","segments":[{"x":0,"lyric":"Glory to God in the highest"}]}]},{"id":"2ed4e43966","file":"Come And Behold - SongSelect Chart in F.pdf","title":"Come And Behold","header":[[{"text":"Elyssa Smith | Evelyn Heideriqui | Lucas C ortazio | Oscar Gamboa"}],[{"text":"(based on the recording by Maverick C ity Music & UPPERROOM (feat. C handler Moore & Elyssa Smith))"}],[{"text":"Key -","bold":true},{"text":"F","bold":true},{"text":"|","bold":true},{"text":"Tempo - 73 | Time - 4/4","bold":true}]],"key":"F","lyricSize":15,"family":"Verdana","blocks":[{"type":"heading","badge":null,"text":"VERSE 1"},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"With all I "},{"x":5.5,"chord":"Bb","lyric":"am      I long to see Your "},{"x":16.1,"chord":"F","lyric":"beauty"},{"x":21.1,"chord":"Dm7"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"Just one "},{"x":5.1,"chord":"Bb","lyric":"glance      can change my whole per - "},{"x":20.7,"chord":"F","lyric":"spective"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"I'm "},{"x":3,"chord":"C(4)","lyric":"ready"}]},{"type":"heading","badge":null,"text":"PRE-CHORUS"},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"Bb","lyric":"         To (I) see You "},{"x":10.3,"chord":"C(4)","lyric":"         see You rightly"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"Dm7","lyric":"           Just as You "},{"x":9.7,"chord":"F/A","lyric":"are just as You "},{"x":16.8,"chord":"(Bb)","lyric":"are"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"Bb","lyric":"         To (I) see You "},{"x":10.3,"chord":"C(4)","lyric":"         in all Your glory"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"Dm7","lyric":"           Just as You "},{"x":9.7,"chord":"C(4)","lyric":"are"}]},{"type":"heading","badge":null,"text":"CHORUS"},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"You're beauti - "},{"x":7.7,"chord":"F","lyric":"ful        You're beauti "},{"x":16.9,"chord":"C(4)","lyric":"-       ful"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"You're beauti - "},{"x":7.7,"chord":"Dm7","lyric":"ful            You're beauti - "},{"x":18.5,"chord":"Bb2","lyric":"ful"}]},{"type":"heading","badge":null,"text":"VERSE 2"},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"I stand in "},{"x":5.6,"chord":"Bb","lyric":"awe      completely capti - "},{"x":16.4,"chord":"F","lyric":"vated"},{"x":20.9,"chord":"Dm7"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"You have my "},{"x":7,"chord":"Bb","lyric":"heart      nothing hidden nothing "},{"x":20.6,"chord":"F","lyric":"wasted"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"I'm "},{"x":3,"chord":"C(4)","lyric":"ready"}]},{"type":"heading","badge":null,"text":"INSTRUMENTAL"},{"type":"line","kind":"chords","segments":[{"x":1.5,"chord":"||:"},{"x":3,"chord":"Bb2"},{"x":6,"chord":"F"},{"x":7.9,"chord":"|"},{"x":8.6,"chord":"Dm7"},{"x":12,"chord":"C(4)"},{"x":15.2,"chord":"|"},{"x":15.9,"chord":"Bb2"},{"x":19,"chord":"F"},{"x":20.9,"chord":"|"},{"x":21.6,"chord":"Dm7"},{"x":25,"chord":"C(4)"},{"x":28.2,"chord":":||"}]},{"type":"break"},{"type":"heading","badge":null,"text":"BRIDGE"},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"Bb2","lyric":"        Come and "},{"x":8.3,"chord":"F","lyric":"    behold Him "},{"x":14.6,"chord":"Dm7","lyric":"          is - "},{"x":19,"chord":"C(4)","lyric":"n't    He fascinating"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"Bb2","lyric":"        Come and "},{"x":8.3,"chord":"F","lyric":"    behold Him "},{"x":14.6,"chord":"Dm7","lyric":"          get lost "},{"x":20.7,"chord":"C(4)","lyric":"in     His majesty"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"Bb2","lyric":"        Come and "},{"x":8.3,"chord":"F","lyric":"    behold Him "},{"x":14.6,"chord":"Dm7","lyric":"          is - "},{"x":19,"chord":"C(4)","lyric":"n't    he captivating"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"Bb2","lyric":"        We'll keep "},{"x":8.4,"chord":"F","lyric":"    on singing"},{"x":14.3,"chord":"(C(4))"},{"x":17.5,"chord":"(To Ch.)"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"Dm7","lyric":"          For all "},{"x":7.2,"chord":"C(4)","lyric":"of      eternity"},{"x":13.3,"chord":"(To Br.)"}]}]},{"id":"5de65d3e64","file":"Hallelujah Here Below - SongSelect Chart in A - Standard 1 column.pdf","title":"Hallelujah Here Below","header":[[{"text":"Steven Furtick | C hris Brown"}],[{"text":"(based on the recording by Elevation Worship | original key"},{"text":"-"},{"text":"D)"}],[{"text":"Key -","bold":true},{"text":"A","bold":true},{"text":"|","bold":true},{"text":"Tempo - 63 | Time - 3/4","bold":true}]],"key":"A","lyricSize":15,"family":"Verdana","blocks":[{"type":"heading","badge":null,"text":"INTRO"},{"type":"line","kind":"chords","segments":[{"x":1.5,"chord":"||:"},{"x":3,"chord":"F#m"},{"x":7.8,"chord":"D"},{"x":9.3,"chord":"|"},{"x":10,"chord":"A"},{"x":14.9,"chord":"|"},{"x":15.6,"chord":"F#m"},{"x":20.2,"chord":"D2(no3)"},{"x":24.1,"chord":"|"},{"x":24.8,"chord":"A"},{"x":29.3,"chord":":||"}]},{"type":"heading","badge":null,"text":"VERSE 1"},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"We are an "},{"x":5.9,"chord":"F#m7","lyric":"altar    of "},{"x":10.4,"chord":"D2(no3)","lyric":"broken "},{"x":15.1,"chord":"A","lyric":"stones"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"But You de - "},{"x":6.8,"chord":"F#m7","lyric":"light    in the "},{"x":12.6,"chord":"D2(no3)","lyric":"offer       - "},{"x":17.4,"chord":"Esus","lyric":"ing"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"You have the "},{"x":7.1,"chord":"F#m7","lyric":"heavens to "},{"x":11.8,"chord":"D2(no3)","lyric":"call         Your "},{"x":17.9,"chord":"A","lyric":"home"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"But You a - "},{"x":6.3,"chord":"F#m7","lyric":"bide     in the "},{"x":12.1,"chord":"E","lyric":"song we "},{"x":15.7,"chord":"A","lyric":"sing"}]},{"type":"heading","badge":null,"text":"VERSE 2"},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"Ten thousand "},{"x":7.2,"chord":"F#m7","lyric":"angels sur - "},{"x":12.6,"chord":"D2(no3)","lyric":"round     Your "},{"x":18.6,"chord":"A","lyric":"throne"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"To bring You "},{"x":6.8,"chord":"F#m7","lyric":"praise that will "},{"x":13.5,"chord":"D2(no3)","lyric":"never "},{"x":18.3,"chord":"Esus","lyric":"cease"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"But \"halle - "},{"x":6.4,"chord":"F#m7","lyric":"lujah\" from "},{"x":11.7,"chord":"D2(no3)","lyric":"here       be - "},{"x":17.5,"chord":"A","lyric":"low"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"Is still Your "},{"x":6.3,"chord":"F#m7","lyric":"favorite "},{"x":10.3,"chord":"E","lyric":"melo - "},{"x":13.2,"chord":"A","lyric":"dy"}]},{"type":"heading","badge":null,"text":"CHORUS"},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"A/C#","lyric":"We "},{"x":5.4,"chord":"D","lyric":"sing, \"Halle - "},{"x":10.9,"chord":"A","lyric":"lu   - "},{"x":13.6,"chord":"E","lyric":"jah\""}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"\"Halle - "},{"x":4.8,"chord":"A/C#","lyric":"lu        - "},{"x":8.8,"chord":"D","lyric":"jah, halle - "},{"x":13.5,"chord":"D/F#","lyric":"lu        - "},{"x":17.5,"chord":"E","lyric":"jah\""}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"We "},{"x":3,"chord":"D","lyric":"sing, \"Halle - "},{"x":8.6,"chord":"A","lyric":"lu   - "},{"x":11.3,"chord":"E","lyric":"jah\""}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"\"Halle - "},{"x":4.8,"chord":"A/C#","lyric":"lu        - "},{"x":8.8,"chord":"D","lyric":"jah, halle - "},{"x":13.5,"chord":"D/F#","lyric":"lu        - "},{"x":17.5,"chord":"E","lyric":"jah\""},{"x":23.6,"chord":"(D)"},{"x":25.5,"chord":"(Last time)"}]},{"type":"heading","badge":null,"text":"TURNAROUND"},{"type":"line","kind":"chords","segments":[{"x":1.5,"chord":"|"},{"x":2.2,"chord":"F#m"},{"x":7.3,"chord":"D"},{"x":8.8,"chord":"|"},{"x":9.6,"chord":"A"},{"x":14.4,"chord":"|"},{"x":15.1,"chord":"F#m"},{"x":19.7,"chord":"D2(no3)"},{"x":23.6,"chord":"|"},{"x":24.3,"chord":"A"}]},{"type":"break"},{"type":"heading","badge":null,"text":"VERSE 3"},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"And should the "},{"x":7.8,"chord":"F#m7","lyric":"fire      that "},{"x":12.9,"chord":"D2(no3)","lyric":"once       burned "},{"x":19.9,"chord":"A","lyric":"bright"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"Become an "},{"x":6.2,"chord":"F#m7","lyric":"ember my "},{"x":10.8,"chord":"D2(no3)","lyric":"eyes       can't "},{"x":17,"chord":"Esus","lyric":"see"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"I will re - "},{"x":5.5,"chord":"F#m7","lyric":"member Your "},{"x":11.2,"chord":"D2(no3)","lyric":"sacri       - "},{"x":16.3,"chord":"A","lyric":"fice"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"I will a - "},{"x":5.1,"chord":"F#m7","lyric":"bide     in Your "},{"x":11.4,"chord":"E","lyric":"love for "},{"x":14.8,"chord":"A","lyric":"me"},{"x":17.1,"chord":"(To Ch.)"}]},{"type":"heading","badge":null,"text":"BRIDGE"},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"Jesus "},{"x":3.9,"chord":"A","lyric":"Christ, our "},{"x":8.5,"chord":"Bm7","lyric":"King en - "},{"x":13,"chord":"A/C#","lyric":"throned"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"All the "},{"x":4.4,"chord":"F#m","lyric":"praise is Yours for - "},{"x":12.6,"chord":"E","lyric":"ev - "},{"x":15.1,"chord":"D","lyric":"    ermore"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"Halle - "},{"x":4.4,"chord":"A","lyric":"lujah "},{"x":7.9,"chord":"Bm7","lyric":"here be - "},{"x":12.3,"chord":"A/C#","lyric":"low"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"All the "},{"x":4.4,"chord":"F#m","lyric":"praise is Yours"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"(1.)","lyric":"      For - "},{"x":5.5,"chord":"E","lyric":"ev - "},{"x":8,"chord":"A","lyric":"    ermore"},{"x":12.7,"chord":"(To Br.)"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"chord":"(2.)","lyric":"      For - "},{"x":5.5,"chord":"E","lyric":"ev - "},{"x":8,"chord":"A","lyric":"    ermore"},{"x":13.3,"chord":"Asus"},{"x":16.6,"chord":"A"},{"x":18.1,"chord":"(To V.4)"}]},{"type":"heading","badge":null,"text":"VERSE 4"},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"Oh what a "},{"x":5.9,"chord":"F#m7","lyric":"wonderful "},{"x":10.2,"chord":"D2(no3)","lyric":"day        to "},{"x":15.2,"chord":"A","lyric":"come"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"When ev'ry "},{"x":6.4,"chord":"F#m7","lyric":"knee    bows be - "},{"x":13.7,"chord":"D2(no3)","lyric":"fore        Your "},{"x":19.7,"chord":"Esus","lyric":"Name"},{"x":23.4,"chord":"E"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"But we will "},{"x":6.2,"chord":"F#m7","lyric":"not      wait until it "},{"x":14.3,"chord":"A/C#","lyric":"does"}]},{"type":"line","kind":"pair","segments":[{"x":1.5,"lyric":"For here and "},{"x":7,"chord":"D","lyric":"now shall Your "},{"x":13.2,"chord":"E","lyric":"King "},{"x":15.5,"chord":"A","lyric":"- dom reign"}]},{"type":"line","kind":"chords","segments":[{"x":1.5,"chord":"|"},{"x":2.2,"chord":"Asus"},{"x":5.5,"chord":"|"},{"x":6.2,"chord":"A"},{"x":9.4,"chord":"|"},{"x":10.1,"chord":"Asus"},{"x":12.9,"chord":"(To Ch.)"}]}]}]</script>
+    <script>
+(() => {
+  // src/chords.js
+  var PITCH = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  var SPELLINGS = {
+    sharp: ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"],
+    flat: ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"],
+    c: ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"]
+  };
+  var FLAT_KEYS = /* @__PURE__ */ new Set([5, 10, 3, 8, 1, 6]);
+  var SHAPES = ["C", "A", "G", "D"];
+  function pitchOf(letter, accidental) {
+    let pc = PITCH[letter];
+    if (accidental === "#") pc += 1;
+    if (accidental === "b") pc -= 1;
+    return (pc + 12) % 12;
+  }
+  function spellingFor(majorPc) {
+    if (majorPc === 0) return SPELLINGS.c;
+    return FLAT_KEYS.has(majorPc) ? SPELLINGS.flat : SPELLINGS.sharp;
+  }
+  var SUFFIX_RE = /^(?:m(?!aj)|maj|min|dim|aug|M|\+|°|ø)?(?:\d+|sus\d*|add\d+|maj\d*|[b#]\d+|\((?:no)?\d+\))*$/;
+  var CHORD_RE = /^([A-G])([#b]?)(.*?)(?:\/([A-G])([#b]?))?$/;
+  function parseChord(token) {
+    let text = token;
+    let open = "";
+    let close = "";
+    if (text.startsWith("(") && text.endsWith(")") && text.length > 2) {
+      open = "(";
+      close = ")";
+      text = text.slice(1, -1);
+    }
+    const m = CHORD_RE.exec(text);
+    if (!m) return null;
+    const [, letter, acc, suffix, bassLetter, bassAcc] = m;
+    if (!SUFFIX_RE.test(suffix)) return null;
+    return {
+      open,
+      close,
+      root: pitchOf(letter, acc),
+      rootName: letter + acc,
+      suffix,
+      bass: bassLetter ? pitchOf(bassLetter, bassAcc) : null,
+      bassName: bassLetter ? bassLetter + bassAcc : null
+    };
+  }
+  function parseKey(text) {
+    const m = /^([A-G])([#b]?)(m?)$/.exec((text || "").trim());
+    if (!m) return null;
+    return { pc: pitchOf(m[1], m[2]), minor: m[3] === "m", name: m[1] + m[2] + m[3] };
+  }
+  function shapeOptions(key) {
+    return SHAPES.map((shape) => {
+      const majorPc = PITCH[shape];
+      const shapePc = key.minor ? (majorPc + 9) % 12 : majorPc;
+      const capo = (key.pc - shapePc + 12) % 12;
+      const shapeKeyName = key.minor ? spellingFor(majorPc)[shapePc] + "m" : shape;
+      return { shape, capo, shapeKeyName, majorPc };
+    });
+  }
+  function defaultShape(key) {
+    const opts = shapeOptions(key).filter((o) => o.shape === "G" || o.shape === "D");
+    opts.sort((a, b) => a.capo - b.capo);
+    return opts[0].shape;
+  }
+  function transposeToken(token, key, shape) {
+    const chord = parseChord(token);
+    if (!chord) return { text: token, chord: null };
+    if (!shape) return { text: token, chord };
+    const opt = shapeOptions(key).find((o) => o.shape === shape);
+    const names = spellingFor(opt.majorPc);
+    const shift = (12 - opt.capo) % 12;
+    const root2 = (chord.root + shift) % 12;
+    const bass = chord.bass === null ? null : (chord.bass + shift) % 12;
+    const out = {
+      ...chord,
+      root: root2,
+      rootName: names[root2],
+      bass,
+      bassName: bass === null ? null : names[bass]
+    };
+    return { text: chordText(out), chord: out };
+  }
+  function chordText(c) {
+    return c.open + c.rootName + c.suffix + (c.bassName ? "/" + c.bassName : "") + c.close;
+  }
+
+  // src/app/app.js
+  var songs = JSON.parse(document.getElementById("songs").textContent);
+  var setId = document.body.dataset.set;
+  var store = {
+    get(name, fallback) {
+      try {
+        const v = localStorage.getItem(`${setId}:${name}`);
+        return v === null ? fallback : JSON.parse(v);
+      } catch {
+        return fallback;
+      }
+    },
+    set(name, value) {
+      try {
+        localStorage.setItem(`${setId}:${name}`, JSON.stringify(value));
+      } catch {
+      }
+    }
+  };
+  var byId = new Map(songs.map((s) => [s.id, s]));
+  var order = store.get("order", []).filter((id) => byId.has(id));
+  for (const s of songs) if (!order.includes(s.id)) order.push(s.id);
+  var shapes = store.get("shapes", {});
+  function el(tag, attrs = {}, ...children) {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === "class") node.className = v;
+      else if (k === "style") Object.assign(node.style, v);
+      else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+      else node.setAttribute(k, v);
+    }
+    for (const c of children.flat()) if (c !== null && c !== void 0 && c !== false) node.append(c);
+    return node;
+  }
+  function chordNode(text) {
+    const c = parseChord(text);
+    if (!c) return el("span", { class: "ch-text" }, text);
+    const minor = /^m(?!aj)/.test(c.suffix) ? "m" : "";
+    const ext = c.suffix.slice(minor.length);
+    return el(
+      "span",
+      { class: "chord" },
+      c.open,
+      c.rootName + minor,
+      ext ? el("sup", {}, ext) : null,
+      c.bassName ? "/" + c.bassName : null,
+      c.close
+    );
+  }
+  function chordLineNode(text, key, shape) {
+    return text.split(/(\s+)/).map((part) => part.trim() ? chordNode(transposeToken(part, key, shape).text) : part);
+  }
+  function familyCss(family) {
+    if (/verdana/i.test(family)) return "Verdana, Geneva, sans-serif";
+    if (/open\s*sans/i.test(family)) return '"Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif';
+    if (/arial|helvetica/i.test(family)) return "Helvetica, Arial, sans-serif";
+    return '-apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif';
+  }
+  function renderBody(song, shape) {
+    const key = parseKey(song.key);
+    const body = el("div", { class: "body" });
+    for (const b of song.blocks) {
+      if (b.type === "break") continue;
+      if (b.type === "heading") {
+        body.append(el("h3", { class: "section" }, b.badge ? el("span", { class: "badge" }, b.badge) : null, b.text));
+      } else if (b.type === "note") {
+        body.append(el("div", { class: "note" }, b.text));
+      } else {
+        const line = el("div", { class: `line ${b.kind}` });
+        b.segments.forEach((s, i) => {
+          const next = b.segments[i + 1];
+          const seg = el("span", { class: "seg" });
+          seg.style.marginLeft = i === 0 ? `${s.x}em` : "0";
+          if (next) seg.style.minWidth = `${Math.max(0, next.x - s.x)}em`;
+          if (b.kind !== "lyrics") {
+            seg.append(el("span", { class: "ch" }, s.chord ? chordLineNode(s.chord, key, shape) : "\xA0"));
+          }
+          if (b.kind !== "chords") seg.append(el("span", { class: "ly" }, s.lyric || "\xA0"));
+          line.append(seg);
+        });
+        body.append(line);
+      }
+    }
+    return body;
+  }
+  function capoText(opt) {
+    return opt.capo === 0 ? "No capo" : `Capo ${opt.capo}`;
+  }
+  function renderSong(song) {
+    const key = parseKey(song.key);
+    const section = el("section", { class: "song", id: `song-${song.id}` });
+    section.style.fontFamily = familyCss(song.family);
+    if (!key) {
+      section.append(
+        el("header", { class: "song-head" }, el("div", { class: "title" }, song.title), el("div", { class: "warn" }, "Key not found in chart")),
+        renderBody(song, null)
+      );
+      return section;
+    }
+    const opts = shapeOptions(key);
+    let shape = song.id in shapes ? shapes[song.id] : defaultShape(key);
+    const select = el(
+      "select",
+      { class: "shape", "aria-label": "Chord shapes" },
+      el("option", { value: "" }, `As written (${key.name})`),
+      opts.map((o) => el("option", { value: o.shape }, `${o.shapeKeyName} shapes \xB7 ${capoText(o)}`))
+    );
+    select.value = shape || "";
+    const capo = el("div", { class: "capo" });
+    const playing = el("div", { class: "playing" });
+    let body = renderBody(song, shape);
+    const update = () => {
+      const opt = opts.find((o) => o.shape === shape);
+      const capoed = Boolean(opt && opt.capo);
+      capo.textContent = capoed ? capoText(opt) : "";
+      capo.hidden = !capoed;
+      playing.textContent = capoed ? `play ${opt.shapeKeyName} \xB7 sounds ${key.name}` : "";
+    };
+    select.addEventListener("change", () => {
+      shape = select.value || null;
+      shapes[song.id] = shape;
+      store.set("shapes", shapes);
+      const fresh = renderBody(song, shape);
+      body.replaceWith(fresh);
+      body = fresh;
+      update();
+      renderSidebar();
+    });
+    update();
+    const meta = song.header.map(
+      (runs) => el("div", { class: "meta" }, runs.map((r) => el("span", { class: r.bold ? "b" : "" }, r.text, r.sup ? el("sup", {}, r.sup) : null)))
+    );
+    section.append(
+      el(
+        "header",
+        { class: "song-head" },
+        el("div", { class: "title" }, song.title),
+        el("div", { class: "keys" }, el("div", { class: "key" }, el("small", {}, "Key"), key.name), select, capo, playing)
+      ),
+      el("div", { class: "metas" }, meta),
+      body
+    );
+    section.style.fontSize = "var(--size)";
+    return section;
+  }
+  var main = document.getElementById("main");
+  var sections = new Map(songs.map((s) => [s.id, renderSong(s)]));
+  function placeSongs() {
+    for (const id of order) main.append(sections.get(id));
+  }
+  placeSongs();
+  var drawer = document.getElementById("drawer");
+  var list = document.getElementById("setlist");
+  var openDrawer = () => document.body.classList.add("drawer-open");
+  var closeDrawer = () => document.body.classList.remove("drawer-open");
+  document.getElementById("menu").addEventListener(
+    "click",
+    () => document.body.classList.contains("drawer-open") ? closeDrawer() : openDrawer()
+  );
+  document.getElementById("scrim").addEventListener("click", closeDrawer);
+  function songSummary(song) {
+    const key = parseKey(song.key);
+    if (!key) return "?";
+    const shape = song.id in shapes ? shapes[song.id] : defaultShape(key);
+    const opt = shapeOptions(key).find((o) => o.shape === shape);
+    return opt && opt.capo ? `${key.name} \u2192 ${opt.shapeKeyName} \xB7 capo ${opt.capo}` : key.name;
+  }
+  function renderSidebar() {
+    list.replaceChildren(
+      ...order.map((id, i) => {
+        const song = byId.get(id);
+        return el(
+          "li",
+          { "data-id": id },
+          el("button", { class: "jump", onclick: () => jumpTo(id) }, el("span", { class: "n" }, String(i + 1)), el("span", { class: "t" }, song.title), el("span", { class: "k" }, songSummary(song))),
+          el("span", { class: "handle", role: "button", "aria-label": `Drag to reorder ${song.title}` }, "\u2261")
+        );
+      })
+    );
+  }
+  function jumpTo(id) {
+    closeDrawer();
+    sections.get(id).scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  list.addEventListener("pointerdown", (e) => {
+    const handle = e.target.closest(".handle");
+    if (!handle) return;
+    e.preventDefault();
+    const item = handle.closest("li");
+    const pointerId = e.pointerId;
+    item.classList.add("dragging");
+    const mid = (li) => {
+      const r = li.getBoundingClientRect();
+      return r.top + r.height / 2;
+    };
+    const move = (ev) => {
+      if (ev.pointerId !== pointerId) return;
+      ev.preventDefault();
+      let prev = item.previousElementSibling;
+      while (prev && ev.clientY < mid(prev)) {
+        list.insertBefore(prev, item.nextElementSibling);
+        prev = item.previousElementSibling;
+      }
+      let next = item.nextElementSibling;
+      while (next && ev.clientY > mid(next)) {
+        list.insertBefore(next, item);
+        next = item.nextElementSibling;
+      }
+    };
+    const up = (ev) => {
+      if (ev.pointerId !== pointerId) return;
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
+      item.classList.remove("dragging");
+      order = [...list.children].map((li) => li.dataset.id);
+      store.set("order", order);
+      placeSongs();
+      renderSidebar();
+    };
+    window.addEventListener("pointermove", move, { passive: false });
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+  });
+  var root = document.documentElement;
+  var size = store.get("size", 22);
+  var applySize = () => root.style.setProperty("--size", `${size}px`);
+  applySize();
+  document.getElementById("smaller").addEventListener("click", () => {
+    size = Math.max(14, size - 2);
+    store.set("size", size);
+    applySize();
+  });
+  document.getElementById("bigger").addEventListener("click", () => {
+    size = Math.min(40, size + 2);
+    store.set("size", size);
+    applySize();
+  });
+  document.getElementById("fullscreen").addEventListener("click", () => {
+    const d = document;
+    if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else (root.requestFullscreen || root.webkitRequestFullscreen)?.call(root);
+    closeDrawer();
+  });
+  var wakeLock = null;
+  async function keepAwake() {
+    if (!("wakeLock" in navigator) || wakeLock) return;
+    try {
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener("release", () => wakeLock = null);
+    } catch {
+    }
+  }
+  document.addEventListener("pointerdown", keepAwake);
+  document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && keepAwake());
+  renderSidebar();
+  drawer.hidden = false;
+})();
+
+    </script>
+  </body>
+</html>

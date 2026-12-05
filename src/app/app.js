@@ -201,7 +201,7 @@ function renderSidebar() {
         'li',
         { 'data-id': id },
         el('button', { class: 'jump', onclick: () => jumpTo(id) }, el('span', { class: 'n' }, String(i + 1)), el('span', { class: 't' }, song.title), el('span', { class: 'k' }, songSummary(song))),
-        el('span', { class: 'handle', 'aria-label': 'Drag to reorder' }, '≡'),
+        el('span', { class: 'handle', role: 'button', 'aria-label': `Drag to reorder ${song.title}` }, '≡'),
       );
     }),
   );
@@ -212,35 +212,50 @@ function jumpTo(id) {
   sections.get(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-// Drag to reorder with pointer events (works with touch on iPad).
+// Drag to reorder with pointer events (touch on iPad, mouse on desktop).
+// The held item is never detached from the DOM (that would drop the pointer stream);
+// its neighbours are moved around it instead. Listeners live on window so moves are
+// seen wherever the finger goes.
 list.addEventListener('pointerdown', (e) => {
   const handle = e.target.closest('.handle');
   if (!handle) return;
   e.preventDefault();
   const item = handle.closest('li');
+  const pointerId = e.pointerId;
   item.classList.add('dragging');
-  handle.setPointerCapture(e.pointerId);
-  const move = (ev) => {
-    const siblings = [...list.children].filter((li) => li !== item);
-    const before = siblings.find((li) => {
-      const r = li.getBoundingClientRect();
-      return ev.clientY < r.top + r.height / 2;
-    });
-    list.insertBefore(item, before || null);
+
+  const mid = (li) => {
+    const r = li.getBoundingClientRect();
+    return r.top + r.height / 2;
   };
-  const up = () => {
-    handle.removeEventListener('pointermove', move);
-    handle.removeEventListener('pointerup', up);
-    handle.removeEventListener('pointercancel', up);
+  const move = (ev) => {
+    if (ev.pointerId !== pointerId) return;
+    ev.preventDefault();
+    let prev = item.previousElementSibling;
+    while (prev && ev.clientY < mid(prev)) {
+      list.insertBefore(prev, item.nextElementSibling);
+      prev = item.previousElementSibling;
+    }
+    let next = item.nextElementSibling;
+    while (next && ev.clientY > mid(next)) {
+      list.insertBefore(next, item);
+      next = item.nextElementSibling;
+    }
+  };
+  const up = (ev) => {
+    if (ev.pointerId !== pointerId) return;
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', up);
+    window.removeEventListener('pointercancel', up);
     item.classList.remove('dragging');
     order = [...list.children].map((li) => li.dataset.id);
     store.set('order', order);
     placeSongs();
     renderSidebar();
   };
-  handle.addEventListener('pointermove', move);
-  handle.addEventListener('pointerup', up);
-  handle.addEventListener('pointercancel', up);
+  window.addEventListener('pointermove', move, { passive: false });
+  window.addEventListener('pointerup', up);
+  window.addEventListener('pointercancel', up);
 });
 
 // Text size
