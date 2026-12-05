@@ -24,7 +24,10 @@ const store = {
 };
 
 const byId = new Map(songs.map((s) => [s.id, s]));
-let order = store.get('order', []).filter((id) => byId.has(id));
+// A reorder made on this device is kept until the built set list itself changes.
+const builtOrder = songs.map((s) => s.id).join(',');
+const saved = store.get('order', null);
+let order = saved && saved.base === builtOrder ? saved.ids.filter((id) => byId.has(id)) : [];
 for (const s of songs) if (!order.includes(s.id)) order.push(s.id);
 const shapes = store.get('shapes', {});
 
@@ -249,7 +252,7 @@ list.addEventListener('pointerdown', (e) => {
     window.removeEventListener('pointercancel', up);
     item.classList.remove('dragging');
     order = [...list.children].map((li) => li.dataset.id);
-    store.set('order', order);
+    store.set('order', { base: builtOrder, ids: order });
     placeSongs();
     renderSidebar();
   };
