@@ -301,3 +301,24 @@ document.addEventListener('visibilitychange', () => document.visibilityState ===
 
 renderSidebar();
 drawer.hidden = false;
+
+// Static hosts (GitHub Pages) let browsers cache the page for minutes. Check the
+// published build id without the cache; if it moved on, load the new build under
+// a fresh URL so the stale cached copy is skipped.
+async function checkForUpdate() {
+  try {
+    const res = await fetch(new URL('version.json', location.href), { cache: 'no-store' });
+    if (!res.ok) return;
+    const { build } = await res.json();
+    const current = document.body.dataset.build;
+    const url = new URL(location.href);
+    if (build && build !== current && url.searchParams.get('v') !== build) {
+      url.searchParams.set('v', build);
+      location.replace(url.href);
+    }
+  } catch {
+    /* offline or opened as a local file: keep showing this build */
+  }
+}
+checkForUpdate();
+document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && checkForUpdate());

@@ -341,7 +341,7 @@ select.shape {
 
     </style>
   </head>
-  <body data-set="next-sunday">
+  <body data-set="next-sunday" data-build="eeb2ee658698">
     <button id="menu" aria-label="Set list">☰</button>
     <div id="scrim"></div>
     <nav id="drawer" hidden>
@@ -701,6 +701,22 @@ select.shape {
   document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && keepAwake());
   renderSidebar();
   drawer.hidden = false;
+  async function checkForUpdate() {
+    try {
+      const res = await fetch(new URL("version.json", location.href), { cache: "no-store" });
+      if (!res.ok) return;
+      const { build } = await res.json();
+      const current = document.body.dataset.build;
+      const url = new URL(location.href);
+      if (build && build !== current && url.searchParams.get("v") !== build) {
+        url.searchParams.set("v", build);
+        location.replace(url.href);
+      }
+    } catch {
+    }
+  }
+  checkForUpdate();
+  document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && checkForUpdate());
 })();
 
     </script>

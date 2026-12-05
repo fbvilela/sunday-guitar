@@ -71,16 +71,21 @@ const bundle = await esbuild.build({
 // JSON inside <script>: escape "<" so chart text can never close the tag.
 const json = JSON.stringify(songs).replace(/</g, '\\u003c');
 const escapeHtml = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const template = await fs.readFile(path.join(root, 'src/app/index.html'), 'utf8');
 const css = await fs.readFile(path.join(root, 'src/app/styles.css'), 'utf8');
+// Build id: changes whenever the songs, order, code or styles change.
+const build = crypto.createHash('sha1').update(json).update(bundle.outputFiles[0].text).update(css).digest('hex').slice(0, 12);
+const template = await fs.readFile(path.join(root, 'src/app/index.html'), 'utf8');
 const html = template
   .replaceAll('{{TITLE}}', escapeHtml(name))
   .replace('{{SET_ID}}', escapeHtml(slug))
+  .replace('{{BUILD}}', build)
   .replace('{{CSS}}', () => css)
   .replace('{{SONGS}}', () => json)
   .replace('{{JS}}', () => bundle.outputFiles[0].text);
 
 await fs.mkdir(path.dirname(out), { recursive: true });
 await fs.writeFile(out, html);
+// Polled by the page (bypassing the HTTP cache) to pick up new builds.
+await fs.writeFile(path.join(path.dirname(out), 'version.json'), JSON.stringify({ build }) + '\n');
 if (args.includes('--json')) await fs.writeFile(out.replace(/\.html$/, '.json'), JSON.stringify(songs, null, 2));
 console.log(`\nWrote ${out}`);
