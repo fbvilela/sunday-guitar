@@ -48,10 +48,10 @@ function chordToken(sym, key) {
   ]);
 }
 
-function renderSection(section, key) {
+function renderSection(section, key, songId) {
   const block = el("section", {
     class: section.lyrics ? "block lyric-block" : "block",
-    id: section.lyrics ? "hark-chorus" : undefined,
+    id: songId === "hark" && section.name === "Chorus 1" ? "hark-chorus" : undefined,
   });
   block.append(el("h4", { text: section.name }));
   if (section.cue) block.append(el("p", { class: "cue", text: section.cue }));
@@ -63,7 +63,9 @@ function renderSection(section, key) {
       for (const [sym, text] of line) {
         const chunk = el("span", { class: sym ? "chunk" : "chunk bare" });
         const above = el("span", { class: "above" });
-        if (sym) {
+        if (sym === "x") {
+          above.append(el("span", { class: "as-chord", text: "×" }));
+        } else if (sym) {
           above.append(el("span", { class: "as-chord", text: sym }));
           above.append(el("span", { class: "as-number", text: nashville(sym, key) }));
         }
@@ -84,7 +86,7 @@ function renderSection(section, key) {
   return block;
 }
 
-function renderPart(part) {
+function renderPart(part, songId) {
   const wrap = el("div", { class: part.change ? "part change" : "part" });
   wrap.append(
     el("div", { class: "keybanner" }, [
@@ -97,7 +99,7 @@ function renderPart(part) {
       }),
     ]),
   );
-  for (const section of part.sections) wrap.append(renderSection(section, part.key));
+  for (const section of part.sections) wrap.append(renderSection(section, part.key, songId));
   return wrap;
 }
 
@@ -133,6 +135,7 @@ function renderSong(song) {
   );
 
   const body = el("div", { class: "song-body" });
+  if (song.note) body.append(el("p", { class: "cue song-note", text: song.note }));
   body.append(
     el("div", { class: "howto" }, [
       el("h3", { text: "How to play it" }),
@@ -144,7 +147,7 @@ function renderSong(song) {
       ]),
     ]),
   );
-  for (const part of song.parts) body.append(renderPart(part));
+  for (const part of song.parts) body.append(renderPart(part, song.id));
   article.append(body);
   return article;
 }
