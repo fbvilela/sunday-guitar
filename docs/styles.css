@@ -370,6 +370,8 @@ footer { color: var(--muted); }
 
 .song-body { margin-top: 0.15rem; }
 
+.song-note { margin-top: 0.85rem; font-size: 0.95rem; }
+
 .howto {
   margin-top: 0.9rem;
   background: var(--raise-2);

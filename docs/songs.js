@@ -1,7 +1,7 @@
 // This week's set. Next week, replace this file and bump "build" in version.json.
 // The page loads both with a cache-busting query, so a reload picks up the new week.
-// Chords and Nashville numbers only. Hark's chorus carries the public-domain
-// Gloria line; the other songs stay chords-only.
+// Hark carries the public-domain text with chords above the words.
+// The other songs stay chords-only.
 
 export const week = {
   church: "Neuma West",
@@ -33,6 +33,7 @@ export const week = {
           sections: [
             {
               name: "Intro",
+              cue: "Twice.",
               lines: [
                 ["x", "Eb", "Bb/D", "x", "Eb", "Bb"],
                 ["F", "Gm", "F/A", "Bb", "F/C", "C"],
@@ -45,19 +46,66 @@ export const week = {
               ],
             },
             {
-              name: "Verse",
-              lines: [
-                ["F5", "F5", "Csus"],
-                ["F/A", "Bb", "Csus", "F/A", "Bb", "Csus"],
-                ["Bb", "Gm", "F#dim", "Gm"],
-                ["F/C", "C/Bb", "F/A", "Bb/D", "C/E", "F"],
-                ["Bb", "Gm", "F#dim", "Gm"],
-                ["F/A", "Gm/Bb", "F/C", "F/C", "C", "Ebma9", "x"],
+              name: "Verse 1",
+              lyrics: [
+                [
+                  ["F5", "Hark the herald angels sing,"],
+                  ["F5", "Glory to the newborn"],
+                  ["Csus", "King"],
+                ],
+                [
+                  ["F/A", "Peace on earth and"],
+                  ["Bb", "mercy"],
+                  ["Csus", "mild,"],
+                  ["F/A", "God and sinners"],
+                  ["Bb", "recon"],
+                  ["Csus", "ciled"],
+                ],
+                [
+                  ["F5", "Joyful all ye nations rise,"],
+                  ["F5", "Join the triumph of the"],
+                  ["Csus", "skies"],
+                ],
+                [
+                  ["F/A", "With angelic"],
+                  ["Bb", "hosts pro"],
+                  ["Csus", "claim,"],
+                  ["F/A", "Christ is born in"],
+                  ["Bb", "Bethle"],
+                  ["Csus", "hem"],
+                ],
+                [
+                  ["Bb", "Hark the herald"],
+                  ["Gm", "angels"],
+                  ["F#dim", "sing"],
+                  ["Gm", ""],
+                ],
+                [
+                  ["F/C", "Glory"],
+                  ["C/Bb", "to the"],
+                  ["F/A", "newborn"],
+                  ["Bb/D", "King"],
+                  ["C/E", ""],
+                  ["F", ""],
+                ],
+                [
+                  ["Bb", "Hark the herald"],
+                  ["Gm", "angels"],
+                  ["F#dim", "sing"],
+                  ["Gm", ""],
+                ],
+                [
+                  ["F/A", "Glory"],
+                  ["Gm/Bb", "to the"],
+                  ["F/C", "newborn"],
+                  ["C", "King"],
+                  ["Ebma9", ""],
+                  ["x", ""],
+                ],
               ],
             },
             {
               name: "Chorus 1",
-              placement: "Chord placement is a best read of the band chart; check against the rehearsal track (chorus starts 0:38).",
               lyrics: [
                 [
                   ["F", "Glo"],
@@ -96,16 +144,108 @@ export const week = {
               ],
             },
             {
-              name: "Turnaround",
+              name: "Vamp / refrain",
+              cue: "Instrumental.",
               lines: [
                 ["F", "Eb", "Bb", "F", "Eb", "Bb"],
               ],
             },
             {
+              name: "Verse 2",
+              lyrics: [
+                [
+                  ["F5", "Hail the heaven-born Prince of Peace,"],
+                  ["F5", "Hail the Son of"],
+                  ["Csus", "righteousness"],
+                ],
+                [
+                  ["F/A", "Light and life to"],
+                  ["Bb", "all He"],
+                  ["Csus", "brings,"],
+                  ["F/A", "Risen with healing"],
+                  ["Bb", "in His"],
+                  ["Csus", "wings"],
+                ],
+                [
+                  ["F5", "Mild He lays His glory by,"],
+                  ["F5", "Born that man no more may"],
+                  ["Csus", "die"],
+                ],
+                [
+                  ["F/A", "Born to raise the"],
+                  ["Bb", "sons of"],
+                  ["Csus", "earth,"],
+                  ["F/A", "Born to give them"],
+                  ["Bb", "second"],
+                  ["Csus", "birth"],
+                ],
+                [
+                  ["Bb", "Hark the herald"],
+                  ["Gm", "angels"],
+                  ["F#dim", "sing"],
+                  ["Gm", ""],
+                ],
+                [
+                  ["F/C", "Glory"],
+                  ["C/Bb", "to the"],
+                  ["F/A", "newborn"],
+                  ["Bb/D", "King"],
+                  ["C/E", ""],
+                  ["F", ""],
+                ],
+                [
+                  ["Bb", "Hark the herald"],
+                  ["Gm", "angels"],
+                  ["F#dim", "sing"],
+                  ["Gm", ""],
+                ],
+                [
+                  ["F/A", "Glory"],
+                  ["Gm/Bb", "to the"],
+                  ["F/C", "newborn"],
+                  ["C", "King"],
+                  ["Ebma9", ""],
+                  ["x", ""],
+                ],
+              ],
+            },
+            {
               name: "Chorus 2",
-              lines: [
-                ["x", "F", "x", "Gm7", "x", "F/A", "Gm7", "F/A", "Csus"],
-                ["F/A", "Bb", "F/C", "C"],
+              lyrics: [
+                [
+                  ["F", "Glo"],
+                  ["", "–"],
+                  ["", "o"],
+                  ["", "–"],
+                  ["", "o"],
+                  ["", "–"],
+                  ["Gm7", "ria"],
+                  ["F/A", "…"],
+                ],
+                [
+                  ["Gm7", "in"],
+                  ["F/A", "excel"],
+                  ["", "–"],
+                  ["Csus", "sis"],
+                  ["C", "De"],
+                  ["", "–"],
+                  ["", "o"],
+                ],
+                [
+                  ["F/A", "Glo"],
+                  ["", "–"],
+                  ["", "o"],
+                  ["", "–"],
+                  ["", "o"],
+                  ["", "–"],
+                  ["Bb", "ria"],
+                ],
+                [
+                  ["F/C", "in excel – sis"],
+                  ["C", "De"],
+                  ["", "–"],
+                  ["", "o"],
+                ],
               ],
             },
           ],
@@ -115,17 +255,54 @@ export const week = {
           change: true,
           sections: [
             {
-              name: "Chorus 2 · into G",
+              name: "Into G",
+              cue: "Instrumental.",
               lines: [
                 ["G/B", "Am", "G", "Am/E", "G/D", "D"],
               ],
             },
             {
               name: "Chorus 3",
-              lines: [
-                ["x", "G/B", "Cma9", "G/D", "D"],
-                ["G", "Am7", "G/B", "C", "D(4)"],
-                ["G/B", "Cma9", "G/D", "D"],
+              lyrics: [
+                [
+                  ["G/B", "Glo"],
+                  ["", "–"],
+                  ["", "o"],
+                  ["", "–"],
+                  ["", "o"],
+                  ["", "–"],
+                  ["Cma9", "ria, in ex"],
+                  ["G/D", "celsis"],
+                  ["D", "De"],
+                  ["", "–"],
+                  ["", "o"],
+                ],
+                [
+                  ["G", "Glo"],
+                  ["", "–"],
+                  ["", "o"],
+                  ["", "–"],
+                  ["Am7", "ria, in"],
+                  ["G/B", "excel"],
+                  ["", "–"],
+                  ["C", "sis"],
+                  ["D(4)", "De"],
+                  ["", "–"],
+                  ["", "o"],
+                ],
+                [
+                  ["G/B", "Glo"],
+                  ["", "–"],
+                  ["", "o"],
+                  ["", "–"],
+                  ["", "o"],
+                  ["", "–"],
+                  ["Cma9", "ria, in ex"],
+                  ["G/D", "celsis"],
+                  ["D", "De"],
+                  ["", "–"],
+                  ["", "o"],
+                ],
               ],
             },
           ],
@@ -135,7 +312,8 @@ export const week = {
           change: true,
           sections: [
             {
-              name: "Chorus 3 · into Ab",
+              name: "Into Ab",
+              cue: "Instrumental.",
               lines: [
                 ["Ab/C", "Bbm", "Ab", "Bbm/F", "Ab/Eb", "Eb"],
               ],
@@ -143,14 +321,50 @@ export const week = {
             {
               name: "Chorus 4",
               cue: "Repeat.",
-              lines: [
-                ["x", "Ab", "x", "Bbm7", "x", "Ab/C", "Bbm7", "Ab/C", "Ebsus"],
-                ["Ab/C", "Db", "Ab/Eb", "Eb"],
-                ["Fm7", "Eb/G", "Ab", "Bbm", "Ab/Eb", "Eb"],
+              lyrics: [
+                [
+                  ["Ab", "Glo"],
+                  ["", "–"],
+                  ["", "o"],
+                  ["", "–"],
+                  ["", "o"],
+                  ["", "–"],
+                  ["Bbm7", "ria"],
+                  ["Ab/C", "…"],
+                ],
+                [
+                  ["Bbm7", "in"],
+                  ["Ab/C", "excel"],
+                  ["", "–"],
+                  ["Ebsus", "sis De-o"],
+                ],
+                [
+                  ["Ab/C", "Glo"],
+                  ["", "–"],
+                  ["", "o"],
+                  ["", "–"],
+                  ["", "o"],
+                  ["", "–"],
+                  ["Db", "ria,"],
+                  ["Ab/Eb", "in excel – sis"],
+                  ["Eb", "De"],
+                  ["", "–"],
+                  ["", "o"],
+                ],
+                [
+                  ["Fm7", "In ex"],
+                  ["Eb/G", "cel"],
+                  ["Ab", "sis"],
+                  ["Bbm", "De"],
+                  ["", "–"],
+                  ["Ab/Eb", "o"],
+                  ["Eb", ""],
+                ],
               ],
             },
             {
               name: "Ending",
+              cue: "Instrumental.",
               lines: [
                 ["Ab", "Gb", "Db/F"],
                 ["Ab", "Ab/C", "Gb/Bb", "Gb", "Db/F", "Ab"],
@@ -159,6 +373,7 @@ export const week = {
           ],
         },
       ],
+      note: "Chord placement is a best read of the band chart; check against the rehearsal track.",
     },
     {
       type: "song",
