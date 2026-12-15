@@ -5,6 +5,7 @@ const version = new URL(import.meta.url).searchParams.get("v") || "dev";
 const { week } = await import(new URL(`songs.js?v=${encodeURIComponent(version)}`, import.meta.url).href);
 
 const NOTATION_KEY = "sg-notation";
+const CHART_KEY = "sg-chart";
 
 function el(tag, props = {}, children = []) {
   const node = document.createElement(tag);
@@ -39,6 +40,84 @@ function savedNotation() {
   return "chords";
 }
 
+function savedChart() {
+  try {
+    const saved = localStorage.getItem(CHART_KEY);
+    if (saved === "full" || saved === "simple") return saved;
+  } catch {
+    /* private mode */
+  }
+  return "simple";
+}
+
+function hitMark() {
+  return el("span", { class: "hit", text: "✕" });
+}
+
+function pairLine(chunks, key) {
+  const row = el("div", { class: "lyric-line" });
+  for (const item of chunks) {
+    if (item === "|") {
+      row.append(el("span", { class: "barline", "aria-hidden": "true" }));
+      continue;
+    }
+    const [sym, text] = item;
+    const chunk = el("span", { class: sym ? "chunk" : "chunk bare" });
+    const above = el("span", { class: "above" });
+    if (sym === "x" || sym === "×") above.append(hitMark());
+    else if (sym) {
+      above.append(el("span", { class: "as-chord", text: sym }));
+      above.append(el("span", { class: "as-number", text: nashville(sym, key) }));
+    }
+    chunk.append(above, el("span", { class: "syllable", text: text || "" }));
+    row.append(chunk);
+  }
+  return row;
+}
+
+function barBoxes(bars, key, voicing) {
+  const row = el("div", { class: `bars ${voicing}` });
+  for (const bar of bars) {
+    const box = el("div", { class: "bar" });
+    for (const sym of bar) {
+      if (sym === "×" || sym === "x") box.append(hitMark());
+      else box.append(chordToken(sym, key));
+    }
+    row.append(box);
+  }
+  return row;
+}
+
+function renderSheetRow(row, key) {
+  if (row.note) return el("p", { class: "cue", text: row.note });
+  const wrap = el("div", { class: "sheet-row" });
+  if (row.label) wrap.append(el("p", { class: "when", text: row.label }));
+  if (row.boxes) {
+    wrap.append(barBoxes(row.boxes.full, key, "for-full"));
+    wrap.append(barBoxes(row.boxes.simple, key, "for-simple"));
+  } else {
+    const full = pairLine(row.full, key);
+    const simple = pairLine(row.simple, key);
+    full.classList.add("for-full");
+    simple.classList.add("for-simple");
+    if (row.hit === "before" || row.hit === "both") {
+      full.prepend(hitMark());
+      simple.prepend(hitMark());
+    }
+    if (row.hit === "after" || row.hit === "both") {
+      full.append(hitMark());
+      simple.append(hitMark());
+    }
+    wrap.append(full, simple);
+  }
+  if (typeof row.aside === "string") wrap.append(el("p", { class: "aside", text: row.aside }));
+  else if (row.aside) {
+    wrap.append(el("p", { class: "aside for-full", text: row.aside.full }));
+    wrap.append(el("p", { class: "aside for-simple", text: row.aside.simple }));
+  }
+  return wrap;
+}
+
 function chordToken(sym, key) {
   if (sym === "x") return el("span", { class: "chord mark", text: "×" });
   if (sym === "-") return el("span", { class: "chord mark", text: "·" });
@@ -50,12 +129,18 @@ function chordToken(sym, key) {
 
 function renderSection(section, key, songId) {
   const block = el("section", {
-    class: section.lyrics ? "block lyric-block" : "block",
+    class: section.lyrics || section.sheet ? "block lyric-block" : "block",
     id: songId === "hark" && section.name === "Chorus 1" ? "hark-chorus" : undefined,
   });
-  block.append(el("h4", { text: section.name }));
+  block.append(el("h4", { text: section.time ? `${section.name} · ${section.time}` : section.name }));
+  if (section.bars) block.append(el("p", { class: "when", text: `bars ${section.bars}` }));
   if (section.cue) block.append(el("p", { class: "cue", text: section.cue }));
   if (section.placement) block.append(el("p", { class: "cue", text: section.placement }));
+
+  if (section.sheet) {
+    for (const row of section.sheet) block.append(renderSheetRow(row, key));
+    return block;
+  }
 
   if (section.lyrics) {
     for (const line of section.lyrics) {
@@ -195,6 +280,18 @@ function applyTheme(theme) {
   button.setAttribute("aria-label", `Switch to ${next} colors`);
 }
 
+function applyChart(mode) {
+  const next = mode === "full" ? "full" : "simple";
+  document.documentElement.dataset.voicing = next;
+  try {
+    localStorage.setItem(CHART_KEY, next);
+  } catch {
+    /* private mode */
+  }
+  const select = document.querySelector(".chart select");
+  if (select) select.value = next;
+}
+
 function applyNotation(mode) {
   const next = mode === "numbers" ? "numbers" : "chords";
   document.documentElement.dataset.notation = next;
@@ -213,6 +310,7 @@ function render() {
   app.className = "";
   app.replaceChildren();
   applyNotation(savedNotation());
+  applyChart(savedChart());
 
   const jumps = el("nav", { class: "jumps", "aria-label": "Songs" });
   for (const item of week.items) {
@@ -225,6 +323,13 @@ function render() {
     el("select", { "aria-label": "Chord names or Nashville numbers" }, [
       el("option", { value: "chords", text: "Chords" }),
       el("option", { value: "numbers", text: "Numbers" }),
+    ]),
+  ]);
+  const chart = el("label", { class: "notation chart" }, [
+    el("span", { text: "Chart" }),
+    el("select", { "aria-label": "Simplified triads or full chart chords" }, [
+      el("option", { value: "simple", text: "Simplified" }),
+      el("option", { value: "full", text: "Full" }),
     ]),
   ]);
 
@@ -240,10 +345,10 @@ function render() {
         ]),
       ]),
     ]),
-    el("div", { class: "controls" }, [notation, el("button", { class: "theme", type: "button" })]),
+    el("div", { class: "controls" }, [notation, chart, el("button", { class: "theme", type: "button" })]),
     el("p", {
       class: "legend",
-      text: "Chords or Nashville numbers. After a key change, the numbers start again in the new key. A slash number is the bass, like 1/3.",
+      text: "Simplified is plain triads. Full keeps the slash chords. Numbers restart after each key change. A slash number is the bass, like 1/3.",
     }),
   ]);
 
@@ -273,11 +378,15 @@ function render() {
 
   applyTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
   applyNotation(savedNotation());
+  applyChart(savedChart());
   document.querySelector(".theme").addEventListener("click", () => {
     applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
   });
   notation.querySelector("select").addEventListener("change", (event) => {
     applyNotation(event.target.value);
+  });
+  chart.querySelector("select").addEventListener("change", (event) => {
+    applyChart(event.target.value);
   });
 
   const openFromLink = (href) => {

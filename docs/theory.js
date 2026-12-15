@@ -120,7 +120,7 @@ export function scaleLegend(key) {
 }
 
 function checkSymbol(song, section, sym, key, errors) {
-  if (sym === "x" || sym === "-") return;
+  if (!sym || sym === "x" || sym === "×" || sym === "-") return;
   try {
     nashville(sym, key);
   } catch (error) {
@@ -149,23 +149,39 @@ export function validate(week) {
             if (sym) checkSymbol(song.title, section.name, sym, part.key, errors);
           }
         }
-        if (!section.lines && !section.lyrics) {
+        for (const row of section.sheet || []) {
+          for (const chunks of [row.full, row.simple]) {
+            for (const item of chunks || []) {
+              if (Array.isArray(item) && item[0]) checkSymbol(song.title, section.name, item[0], part.key, errors);
+            }
+          }
+          for (const bars of [row.boxes?.full, row.boxes?.simple]) {
+            for (const bar of bars || []) {
+              for (const sym of bar) checkSymbol(song.title, section.name, sym, part.key, errors);
+            }
+          }
+        }
+        if (!section.lines && !section.lyrics && !section.sheet) {
           errors.push(`${song.title} ${section.name}: section has no chords`);
         }
       }
     }
   }
   const hark = songs.find((song) => song.id === "hark");
-  const chorus = hark?.parts?.[0]?.sections?.find((section) => section.name === "Chorus 1");
-  const lyric = (chorus?.lyrics || []).map((line) => line.map(([sym, text]) => `${sym}:${text}`).join(" | "));
-  const expected = [
-    "F:Glo | :– | :o | :– | :o | :– | Gm7:ria | F/A:…",
-    "Gm7:in | F/A:excel | :– | Csus:sis | C:De | :– | :o",
-    "F/A:Glo | :– | :o | :– | :o | :– | Bb:ria",
-    "F/C:in excel – sis | C:De | :– | :o",
-  ];
-  if (lyric.join("\n") !== expected.join("\n")) {
-    errors.push(`Hark chorus lyrics drifted:\n${lyric.join("\n")}`);
+  const blob = JSON.stringify(hark);
+  if (/confidence|verified|inferred|praisecharts|librosa/i.test(blob)) {
+    errors.push("Hark still contains confidence notes or sources.");
+  }
+  if (
+    hark?.note !==
+    "Chords re-timed from the rehearsal track (1 bar = 2 s). Chords change every 1–2 bars, not every line."
+  ) {
+    errors.push("Hark note is missing.");
+  }
+  const verse = hark?.parts?.[0]?.sections?.find((section) => section.name === "Verse 1");
+  const first = verse?.sheet?.find((row) => row.full);
+  if (first?.full?.[0]?.[0] !== "Bb/D" || first?.simple?.[0]?.[0] !== "Bb" || first?.label !== "bars 13–14") {
+    errors.push("Verse 1 no longer starts on the pick-up Hark.");
   }
   return errors;
 }
