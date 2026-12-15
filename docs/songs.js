@@ -1,6 +1,6 @@
 // This week's set. Next week, replace this file and bump "build" in version.json.
 // The page loads both with a cache-busting query, so a reload picks up the new week.
-// Hark carries the public-domain text with chords above the words.
+// Hark is timed to the rehearsal track. Full and simplified chords share the same words.
 // The other songs stay chords-only.
 
 export const week = {
@@ -33,219 +33,640 @@ export const week = {
           sections: [
             {
               name: "Intro",
-              cue: "Twice.",
-              lines: [
-                ["x", "Eb", "Bb/D", "x", "Eb", "Bb"],
-                ["F", "Gm", "F/A", "Bb", "F/C", "C"],
+              time: "0:04",
+              bars: "3–8",
+              cue: "Bars 1–2 are a pad and count-in. The chart starts at bar 3.",
+              sheet: [
+                {
+                  label: "bars 3–8",
+                  boxes: {
+                    full: [
+                      ["×", "F"],
+                      ["Eb", "Bb/D"],
+                      ["×", "F"],
+                      ["Eb", "Bb"],
+                      ["F", "Gm", "F/A", "Bb"],
+                      ["F/C", "C"],
+                    ],
+                    simple: [
+                      ["×", "F"],
+                      ["Eb", "Bb"],
+                      ["×", "F"],
+                      ["Eb", "Bb"],
+                      ["F", "Gm", "F", "Bb"],
+                      ["F", "C"],
+                    ],
+                  },
+                },
               ],
             },
             {
               name: "Turnaround",
-              lines: [
-                ["F", "Eb", "Bb", "F", "Eb", "Bb"],
+              time: "0:16",
+              bars: "9–12",
+              cue: "Hark is a pick-up on beat 4 of the last bar.",
+              sheet: [
+                {
+                  label: "bars 9–12",
+                  boxes: {
+                    full: [
+                      ["F"],
+                      ["Eb", "Bb/D"],
+                      ["F"],
+                      ["Eb", "Bb/D"],
+                    ],
+                    simple: [
+                      ["F"],
+                      ["Eb", "Bb"],
+                      ["F"],
+                      ["Eb", "Bb"],
+                    ],
+                  },
+                },
               ],
             },
             {
               name: "Verse 1",
-              lyrics: [
-                [
-                  ["F5", "Hark the herald angels sing,"],
-                  ["F5", "Glory to the newborn"],
-                  ["Csus", "King"],
-                ],
-                [
-                  ["F/A", "Peace on earth and"],
-                  ["Bb", "mercy"],
-                  ["Csus", "mild,"],
-                  ["F/A", "God and sinners"],
-                  ["Bb", "recon"],
-                  ["Csus", "ciled"],
-                ],
-                [
-                  ["F5", "Joyful all ye nations rise,"],
-                  ["F5", "Join the triumph of the"],
-                  ["Csus", "skies"],
-                ],
-                [
-                  ["F/A", "With angelic"],
-                  ["Bb", "hosts pro"],
-                  ["Csus", "claim,"],
-                  ["F/A", "Christ is born in"],
-                  ["Bb", "Bethle"],
-                  ["Csus", "hem"],
-                ],
-                [
-                  ["Bb", "Hark the herald"],
-                  ["Gm", "angels"],
-                  ["F#dim", "sing"],
-                  ["Gm", ""],
-                ],
-                [
-                  ["F/C", "Glory"],
-                  ["C/Bb", "to the"],
-                  ["F/A", "newborn"],
-                  ["Bb/D", "King"],
-                  ["C/E", ""],
-                  ["F", ""],
-                ],
-                [
-                  ["Bb", "Hark the herald"],
-                  ["Gm", "angels"],
-                  ["F#dim", "sing"],
-                  ["Gm", ""],
-                ],
-                [
-                  ["F/A", "Glory"],
-                  ["Gm/Bb", "to the"],
-                  ["F/C", "newborn"],
-                  ["C", "King"],
-                  ["Ebma9", ""],
-                  ["x", ""],
-                ],
+              time: "0:24",
+              bars: "13–34",
+              sheet: [
+                {
+                  label: "bars 13–14",
+                  full: [
+                    ["Bb/D", "Hark"],
+                    ["F5", "the her-ald an-"],
+                    "|",
+                    ["", "gels sing"],
+                  ],
+                  simple: [
+                    ["Bb", "Hark"],
+                    ["F", "the her-ald an-"],
+                    "|",
+                    ["", "gels sing"],
+                  ],
+                },
+                {
+                  label: "bars 15–16",
+                  full: [
+                    ["", "Glo-ry to the new-"],
+                    "|",
+                    ["", "born King"],
+                  ],
+                  simple: [
+                    ["", "Glo-ry to the new-"],
+                    "|",
+                    ["", "born King"],
+                  ],
+                  aside: {
+                    full: "F5 keeps ringing.",
+                    simple: "F keeps ringing.",
+                  },
+                },
+                {
+                  label: "bars 17–18",
+                  full: [
+                    ["", "Peace on earth and mer-"],
+                    "|",
+                    ["", "cy mild"],
+                  ],
+                  simple: [
+                    ["", "Peace on earth and mer-"],
+                    "|",
+                    ["", "cy mild"],
+                  ],
+                  aside: {
+                    full: "F5.",
+                    simple: "F.",
+                  },
+                },
+                {
+                  label: "bars 19–20",
+                  full: [
+                    ["", "God"],
+                    ["Csus", "and sin-ners re-"],
+                    "|",
+                    ["", "con-ciled"],
+                  ],
+                  simple: [
+                    ["", "God"],
+                    ["C", "and sin-ners re-"],
+                    "|",
+                    ["", "con-ciled"],
+                  ],
+                  aside: {
+                    full: "Csus both bars. It may resolve to C on beat 3 of the second bar.",
+                    simple: "C both bars.",
+                  },
+                },
+                {
+                  label: "bars 21–22",
+                  full: [
+                    ["Csus", "Joy-"],
+                    ["F/A", "ful all"],
+                    ["Bb", "ye na-"],
+                    "|",
+                    ["Csus", "tions rise"],
+                  ],
+                  simple: [
+                    ["C", "Joy-"],
+                    ["F", "ful all"],
+                    ["Bb", "ye na-"],
+                    "|",
+                    ["C", "tions rise"],
+                  ],
+                },
+                {
+                  label: "bars 23–24",
+                  full: [
+                    ["", "Join"],
+                    ["F/A", "the tri-"],
+                    ["Bb", "umph of"],
+                    "|",
+                    ["Csus", "the skies"],
+                  ],
+                  simple: [
+                    ["", "Join"],
+                    ["F", "the tri-"],
+                    ["Bb", "umph of"],
+                    "|",
+                    ["C", "the skies"],
+                  ],
+                },
+                {
+                  label: "bars 25–26",
+                  full: [
+                    ["Csus", "With"],
+                    ["Bb", "an-gel-ic hosts"],
+                    "|",
+                    ["Gm", "pro-"],
+                    ["F#dim", "claim"],
+                    ["Gm", ""],
+                  ],
+                  simple: [
+                    ["C", "With"],
+                    ["Bb", "an-gel-ic hosts"],
+                    "|",
+                    ["Gm", "pro-claim"],
+                  ],
+                },
+                {
+                  label: "bars 27–28",
+                  full: [
+                    ["", "Christ"],
+                    ["F/C", "is"],
+                    ["C/Bb", "born"],
+                    ["F/A", "in"],
+                    ["Bb/D", "Beth-"],
+                    "|",
+                    ["", "le-"],
+                    ["C/E", "hem"],
+                    ["F", ""],
+                  ],
+                  simple: [
+                    ["", "Christ"],
+                    ["F", "is"],
+                    ["C", "born"],
+                    ["F", "in"],
+                    ["Bb", "Beth-"],
+                    "|",
+                    ["", "le-"],
+                    ["C", "hem"],
+                    ["F", ""],
+                  ],
+                },
+                {
+                  note: "Hark / Glory repeat",
+                },
+                {
+                  label: "bars 29–30",
+                  full: [
+                    ["F", "Hark"],
+                    ["Bb", "the her-ald an-"],
+                    "|",
+                    ["Gm", "gels sing"],
+                    ["F#dim", ""],
+                  ],
+                  simple: [
+                    ["F", "Hark"],
+                    ["Bb", "the her-ald an-"],
+                    "|",
+                    ["Gm", "gels sing"],
+                  ],
+                },
+                {
+                  label: "bars 31–32",
+                  full: [
+                    ["Gm", "Glo-"],
+                    ["F/A", "ry"],
+                    ["Gm/Bb", "to the"],
+                    ["F/C", "new-"],
+                    "|",
+                    ["", "born"],
+                    ["F/C", "King"],
+                    ["C", ""],
+                  ],
+                  simple: [
+                    ["Gm", "Glo-"],
+                    ["F", "ry"],
+                    ["Gm", "to the"],
+                    ["F", "new-"],
+                    "|",
+                    ["", "born King"],
+                    ["C", ""],
+                  ],
+                },
+                {
+                  label: "bars 33–34 · vamp",
+                  boxes: {
+                    full: [
+                      ["Ebma9"],
+                      ["×"],
+                    ],
+                    simple: [
+                      ["Eb"],
+                      ["×"],
+                    ],
+                  },
+                  aside: "Stop. The track counts 1 2 3 4 over this bar.",
+                },
               ],
             },
             {
               name: "Chorus 1",
-              lyrics: [
-                [
-                  ["F", "Glo"],
-                  ["", "–"],
-                  ["", "o"],
-                  ["", "–"],
-                  ["", "o"],
-                  ["", "–"],
-                  ["Gm7", "ria"],
-                  ["F/A", "…"],
-                ],
-                [
-                  ["Gm7", "in"],
-                  ["F/A", "excel"],
-                  ["", "–"],
-                  ["Csus", "sis"],
-                  ["C", "De"],
-                  ["", "–"],
-                  ["", "o"],
-                ],
-                [
-                  ["F/A", "Glo"],
-                  ["", "–"],
-                  ["", "o"],
-                  ["", "–"],
-                  ["", "o"],
-                  ["", "–"],
-                  ["Bb", "ria"],
-                ],
-                [
-                  ["F/C", "in excel – sis"],
-                  ["C", "De"],
-                  ["", "–"],
-                  ["", "o"],
-                ],
+              time: "1:08",
+              bars: "35–46",
+              cue: "Six-bar refrain, played twice.",
+              sheet: [
+                {
+                  label: "bar 35",
+                  hit: "before",
+                  full: [
+                    ["F", "Glo-"],
+                  ],
+                  simple: [
+                    ["F", "Glo-"],
+                  ],
+                },
+                {
+                  label: "bar 36",
+                  hit: "before",
+                  full: [
+                    ["Gm7", "-o-"],
+                  ],
+                  simple: [
+                    ["Gm", "-o-"],
+                  ],
+                },
+                {
+                  label: "bar 37",
+                  hit: "before",
+                  full: [
+                    ["F/A", "-o-"],
+                  ],
+                  simple: [
+                    ["F", "-o-"],
+                  ],
+                },
+                {
+                  label: "bar 38",
+                  full: [
+                    ["Gm7", "-o-"],
+                    ["F/A", "ri-"],
+                    ["Csus", "a"],
+                  ],
+                  simple: [
+                    ["Gm", "-o-"],
+                    ["F", "ri-"],
+                    ["C", "a"],
+                  ],
+                },
+                {
+                  label: "bar 39",
+                  full: [
+                    ["F/A", "in ex-"],
+                    ["Bb", "cel-sis"],
+                  ],
+                  simple: [
+                    ["F", "in ex-"],
+                    ["Bb", "cel-sis"],
+                  ],
+                },
+                {
+                  label: "bar 40",
+                  hit: "after",
+                  full: [
+                    ["F/C", "De-"],
+                    ["C", "o"],
+                  ],
+                  simple: [
+                    ["F", "De-"],
+                    ["C", "o"],
+                  ],
+                },
+                {
+                  note: "Bars 41–46: same again.",
+                },
               ],
             },
             {
-              name: "Vamp / refrain",
-              cue: "Instrumental.",
-              lines: [
-                ["F", "Eb", "Bb", "F", "Eb", "Bb"],
+              name: "Turnaround",
+              time: "1:32",
+              bars: "47–50",
+              cue: "Hail is a pick-up on beat 4 of the last bar.",
+              sheet: [
+                {
+                  label: "bars 47–50",
+                  boxes: {
+                    full: [
+                      ["F"],
+                      ["Eb", "Bb/D"],
+                      ["F"],
+                      ["Eb", "Bb/D"],
+                    ],
+                    simple: [
+                      ["F"],
+                      ["Eb", "Bb"],
+                      ["F"],
+                      ["Eb", "Bb"],
+                    ],
+                  },
+                },
               ],
             },
             {
               name: "Verse 2",
-              lyrics: [
-                [
-                  ["F5", "Hail the heaven-born Prince of Peace,"],
-                  ["F5", "Hail the Son of"],
-                  ["Csus", "righteousness"],
-                ],
-                [
-                  ["F/A", "Light and life to"],
-                  ["Bb", "all He"],
-                  ["Csus", "brings,"],
-                  ["F/A", "Risen with healing"],
-                  ["Bb", "in His"],
-                  ["Csus", "wings"],
-                ],
-                [
-                  ["F5", "Mild He lays His glory by,"],
-                  ["F5", "Born that man no more may"],
-                  ["Csus", "die"],
-                ],
-                [
-                  ["F/A", "Born to raise the"],
-                  ["Bb", "sons of"],
-                  ["Csus", "earth,"],
-                  ["F/A", "Born to give them"],
-                  ["Bb", "second"],
-                  ["Csus", "birth"],
-                ],
-                [
-                  ["Bb", "Hark the herald"],
-                  ["Gm", "angels"],
-                  ["F#dim", "sing"],
-                  ["Gm", ""],
-                ],
-                [
-                  ["F/C", "Glory"],
-                  ["C/Bb", "to the"],
-                  ["F/A", "newborn"],
-                  ["Bb/D", "King"],
-                  ["C/E", ""],
-                  ["F", ""],
-                ],
-                [
-                  ["Bb", "Hark the herald"],
-                  ["Gm", "angels"],
-                  ["F#dim", "sing"],
-                  ["Gm", ""],
-                ],
-                [
-                  ["F/A", "Glory"],
-                  ["Gm/Bb", "to the"],
-                  ["F/C", "newborn"],
-                  ["C", "King"],
-                  ["Ebma9", ""],
-                  ["x", ""],
-                ],
+              time: "1:40",
+              bars: "51–72",
+              sheet: [
+                {
+                  label: "bars 51–52",
+                  full: [
+                    ["Bb/D", "Hail"],
+                    ["F5", "the heav'n-born Prince"],
+                    "|",
+                    ["", "of Peace"],
+                  ],
+                  simple: [
+                    ["Bb", "Hail"],
+                    ["F", "the heav'n-born Prince"],
+                    "|",
+                    ["", "of Peace"],
+                  ],
+                },
+                {
+                  label: "bars 53–54",
+                  full: [
+                    ["", "Hail the Son of right-"],
+                    "|",
+                    ["", "eous-ness"],
+                  ],
+                  simple: [
+                    ["", "Hail the Son of right-"],
+                    "|",
+                    ["", "eous-ness"],
+                  ],
+                  aside: {
+                    full: "F5 keeps ringing.",
+                    simple: "F keeps ringing.",
+                  },
+                },
+                {
+                  label: "bars 55–56",
+                  full: [
+                    ["", "Light and life to all"],
+                    "|",
+                    ["", "He brings"],
+                  ],
+                  simple: [
+                    ["", "Light and life to all"],
+                    "|",
+                    ["", "He brings"],
+                  ],
+                  aside: "Bb on beats 3–4 of bar 56.",
+                },
+                {
+                  label: "bars 57–58",
+                  full: [
+                    ["", "Ris-"],
+                    ["Csus", "en with heal- ing"],
+                    "|",
+                    ["", "in His wings"],
+                  ],
+                  simple: [
+                    ["", "Ris-"],
+                    ["C", "en with heal- ing"],
+                    "|",
+                    ["", "in His wings"],
+                  ],
+                },
+                {
+                  label: "bars 59–60",
+                  full: [
+                    ["Csus", "Mild"],
+                    ["F/A", "He lays"],
+                    ["Bb", "His glo-"],
+                    "|",
+                    ["Csus", "ry by"],
+                  ],
+                  simple: [
+                    ["C", "Mild"],
+                    ["F", "He lays"],
+                    ["Bb", "His glo-"],
+                    "|",
+                    ["C", "ry by"],
+                  ],
+                },
+                {
+                  label: "bars 61–62",
+                  full: [
+                    ["", "Born"],
+                    ["F/A", "that man"],
+                    ["Bb", "no more"],
+                    "|",
+                    ["Csus", "may die"],
+                  ],
+                  simple: [
+                    ["", "Born"],
+                    ["F", "that man"],
+                    ["Bb", "no more"],
+                    "|",
+                    ["C", "may die"],
+                  ],
+                },
+                {
+                  label: "bars 63–64",
+                  full: [
+                    ["Csus", "Born"],
+                    ["Bb", "to raise the sons"],
+                    "|",
+                    ["Gm", "of earth"],
+                    ["F#dim", ""],
+                    ["Gm", ""],
+                  ],
+                  simple: [
+                    ["C", "Born"],
+                    ["Bb", "to raise the sons"],
+                    "|",
+                    ["Gm", "of earth"],
+                  ],
+                },
+                {
+                  label: "bars 65–66",
+                  full: [
+                    ["", "Born"],
+                    ["F/C", "to"],
+                    ["C/Bb", "give"],
+                    ["F/A", "them"],
+                    ["Bb/D", "sec-"],
+                    "|",
+                    ["", "ond"],
+                    ["C/E", "birth"],
+                    ["F", ""],
+                  ],
+                  simple: [
+                    ["", "Born"],
+                    ["F", "to"],
+                    ["C", "give"],
+                    ["F", "them"],
+                    ["Bb", "sec-"],
+                    "|",
+                    ["", "ond"],
+                    ["C", "birth"],
+                    ["F", ""],
+                  ],
+                },
+                {
+                  note: "Hark / Glory repeat",
+                },
+                {
+                  label: "bars 67–68",
+                  full: [
+                    ["F", "Hark"],
+                    ["Bb", "the her-ald an-"],
+                    "|",
+                    ["Gm", "gels sing"],
+                    ["F#dim", ""],
+                  ],
+                  simple: [
+                    ["F", "Hark"],
+                    ["Bb", "the her-ald an-"],
+                    "|",
+                    ["Gm", "gels sing"],
+                  ],
+                },
+                {
+                  label: "bars 69–70",
+                  full: [
+                    ["Gm", "Glo-"],
+                    ["F/A", "ry"],
+                    ["Gm/Bb", "to the"],
+                    ["F/C", "new-"],
+                    "|",
+                    ["", "born"],
+                    ["F/C", "King"],
+                    ["C", ""],
+                  ],
+                  simple: [
+                    ["Gm", "Glo-"],
+                    ["F", "ry"],
+                    ["Gm", "to the"],
+                    ["F", "new-"],
+                    "|",
+                    ["", "born King"],
+                    ["C", ""],
+                  ],
+                },
+                {
+                  label: "bars 71–72 · vamp",
+                  boxes: {
+                    full: [
+                      ["Ebma9"],
+                      ["×"],
+                    ],
+                    simple: [
+                      ["Eb"],
+                      ["×"],
+                    ],
+                  },
+                  aside: "Stop, and count.",
+                },
               ],
             },
             {
               name: "Chorus 2",
-              lyrics: [
-                [
-                  ["F", "Glo"],
-                  ["", "–"],
-                  ["", "o"],
-                  ["", "–"],
-                  ["", "o"],
-                  ["", "–"],
-                  ["Gm7", "ria"],
-                  ["F/A", "…"],
-                ],
-                [
-                  ["Gm7", "in"],
-                  ["F/A", "excel"],
-                  ["", "–"],
-                  ["Csus", "sis"],
-                  ["C", "De"],
-                  ["", "–"],
-                  ["", "o"],
-                ],
-                [
-                  ["F/A", "Glo"],
-                  ["", "–"],
-                  ["", "o"],
-                  ["", "–"],
-                  ["", "o"],
-                  ["", "–"],
-                  ["Bb", "ria"],
-                ],
-                [
-                  ["F/C", "in excel – sis"],
-                  ["C", "De"],
-                  ["", "–"],
-                  ["", "o"],
-                ],
+              time: "2:24",
+              bars: "73–84",
+              cue: "Same refrain as Chorus 1, twice.",
+              sheet: [
+                {
+                  label: "bar 73",
+                  hit: "before",
+                  full: [
+                    ["F", "Glo-"],
+                  ],
+                  simple: [
+                    ["F", "Glo-"],
+                  ],
+                },
+                {
+                  label: "bar 74",
+                  hit: "before",
+                  full: [
+                    ["Gm7", "-o-"],
+                  ],
+                  simple: [
+                    ["Gm", "-o-"],
+                  ],
+                },
+                {
+                  label: "bar 75",
+                  hit: "before",
+                  full: [
+                    ["F/A", "-o-"],
+                  ],
+                  simple: [
+                    ["F", "-o-"],
+                  ],
+                },
+                {
+                  label: "bar 76",
+                  full: [
+                    ["Gm7", "-o-"],
+                    ["F/A", "ri-"],
+                    ["Csus", "a"],
+                  ],
+                  simple: [
+                    ["Gm", "-o-"],
+                    ["F", "ri-"],
+                    ["C", "a"],
+                  ],
+                },
+                {
+                  label: "bar 77",
+                  full: [
+                    ["F/A", "in ex-"],
+                    ["Bb", "cel-sis"],
+                  ],
+                  simple: [
+                    ["F", "in ex-"],
+                    ["Bb", "cel-sis"],
+                  ],
+                },
+                {
+                  label: "bar 78",
+                  hit: "after",
+                  full: [
+                    ["F/C", "De-"],
+                    ["C", "o"],
+                  ],
+                  simple: [
+                    ["F", "De-"],
+                    ["C", "o"],
+                  ],
+                },
+                {
+                  note: "Bars 79–84: same again.",
+                },
               ],
             },
           ],
@@ -255,54 +676,96 @@ export const week = {
           change: true,
           sections: [
             {
-              name: "Into G",
-              cue: "Instrumental.",
-              lines: [
-                ["G/B", "Am", "G", "Am/E", "G/D", "D"],
+              name: "Key change to G",
+              time: "2:48",
+              bars: "85–86",
+              cue: "Tag. Vocal ooh, no lyrics.",
+              sheet: [
+                {
+                  label: "bars 85–86",
+                  boxes: {
+                    full: [
+                      ["G/B", "Am", "G", "Am/E"],
+                      ["G/D", "D"],
+                    ],
+                    simple: [
+                      ["G", "Am", "G", "Am"],
+                      ["G", "D"],
+                    ],
+                  },
+                },
               ],
             },
             {
               name: "Chorus 3",
-              lyrics: [
-                [
-                  ["G/B", "Glo"],
-                  ["", "–"],
-                  ["", "o"],
-                  ["", "–"],
-                  ["", "o"],
-                  ["", "–"],
-                  ["Cma9", "ria, in ex"],
-                  ["G/D", "celsis"],
-                  ["D", "De"],
-                  ["", "–"],
-                  ["", "o"],
-                ],
-                [
-                  ["G", "Glo"],
-                  ["", "–"],
-                  ["", "o"],
-                  ["", "–"],
-                  ["Am7", "ria, in"],
-                  ["G/B", "excel"],
-                  ["", "–"],
-                  ["C", "sis"],
-                  ["D(4)", "De"],
-                  ["", "–"],
-                  ["", "o"],
-                ],
-                [
-                  ["G/B", "Glo"],
-                  ["", "–"],
-                  ["", "o"],
-                  ["", "–"],
-                  ["", "o"],
-                  ["", "–"],
-                  ["Cma9", "ria, in ex"],
-                  ["G/D", "celsis"],
-                  ["D", "De"],
-                  ["", "–"],
-                  ["", "o"],
-                ],
+              time: "2:52",
+              bars: "87–98",
+              cue: "Two 6-bar refrains. The second is the same chords.",
+              sheet: [
+                {
+                  label: "bar 87",
+                  full: [
+                    ["G", "Glo-"],
+                  ],
+                  simple: [
+                    ["G", "Glo-"],
+                  ],
+                },
+                {
+                  label: "bar 88",
+                  full: [
+                    ["Am7", "-o-"],
+                  ],
+                  simple: [
+                    ["Am", "-o-"],
+                  ],
+                },
+                {
+                  label: "bar 89",
+                  full: [
+                    ["G/B", "-o-"],
+                    ["C", "ri-"],
+                  ],
+                  simple: [
+                    ["G", "-o-"],
+                    ["C", "ri-"],
+                  ],
+                },
+                {
+                  label: "bar 90",
+                  full: [
+                    ["D(4)", "a…"],
+                    ["D", ""],
+                  ],
+                  simple: [
+                    ["D", "a…"],
+                  ],
+                },
+                {
+                  label: "bar 91",
+                  full: [
+                    ["G/B", "in ex-"],
+                    ["Cma9", "cel-sis"],
+                  ],
+                  simple: [
+                    ["G", "in ex-"],
+                    ["C", "cel-sis"],
+                  ],
+                },
+                {
+                  label: "bar 92",
+                  full: [
+                    ["G/D", "De-"],
+                    ["D", "o"],
+                  ],
+                  simple: [
+                    ["G", "De-"],
+                    ["D", "o"],
+                  ],
+                },
+                {
+                  note: "Bars 93–98: same again. Bar 93 matches 87, through bar 98 matching 92.",
+                },
               ],
             },
           ],
@@ -312,68 +775,166 @@ export const week = {
           change: true,
           sections: [
             {
-              name: "Into Ab",
-              cue: "Instrumental.",
-              lines: [
-                ["Ab/C", "Bbm", "Ab", "Bbm/F", "Ab/Eb", "Eb"],
+              name: "Key change to Ab",
+              time: "3:16",
+              bars: "99–100",
+              cue: "Tag.",
+              sheet: [
+                {
+                  label: "bars 99–100",
+                  boxes: {
+                    full: [
+                      ["Ab/C", "Bbm", "Ab", "Bbm/F"],
+                      ["Ab/Eb", "Eb"],
+                    ],
+                    simple: [
+                      ["Ab", "Bbm", "Ab", "Bbm"],
+                      ["Ab", "Eb"],
+                    ],
+                  },
+                },
               ],
             },
             {
               name: "Chorus 4",
-              cue: "Repeat.",
-              lyrics: [
-                [
-                  ["Ab", "Glo"],
-                  ["", "–"],
-                  ["", "o"],
-                  ["", "–"],
-                  ["", "o"],
-                  ["", "–"],
-                  ["Bbm7", "ria"],
-                  ["Ab/C", "…"],
-                ],
-                [
-                  ["Bbm7", "in"],
-                  ["Ab/C", "excel"],
-                  ["", "–"],
-                  ["Ebsus", "sis De-o"],
-                ],
-                [
-                  ["Ab/C", "Glo"],
-                  ["", "–"],
-                  ["", "o"],
-                  ["", "–"],
-                  ["", "o"],
-                  ["", "–"],
-                  ["Db", "ria,"],
-                  ["Ab/Eb", "in excel – sis"],
-                  ["Eb", "De"],
-                  ["", "–"],
-                  ["", "o"],
-                ],
-                [
-                  ["Fm7", "In ex"],
-                  ["Eb/G", "cel"],
-                  ["Ab", "sis"],
-                  ["Bbm", "De"],
-                  ["", "–"],
-                  ["Ab/Eb", "o"],
-                  ["Eb", ""],
-                ],
+              time: "3:20",
+              bars: "101–106",
+              sheet: [
+                {
+                  label: "bar 101",
+                  hit: "before",
+                  full: [
+                    ["Ab", "Glo-"],
+                  ],
+                  simple: [
+                    ["Ab", "Glo-"],
+                  ],
+                },
+                {
+                  label: "bar 102",
+                  hit: "before",
+                  full: [
+                    ["Bbm7", "-o-"],
+                  ],
+                  simple: [
+                    ["Bbm", "-o-"],
+                  ],
+                },
+                {
+                  label: "bar 103",
+                  hit: "before",
+                  full: [
+                    ["Ab/C", "-o-"],
+                  ],
+                  simple: [
+                    ["Ab", "-o-"],
+                  ],
+                },
+                {
+                  label: "bar 104",
+                  full: [
+                    ["Bbm7", "-o-"],
+                    ["Ab/C", "ri-"],
+                    ["Ebsus", "a"],
+                  ],
+                  simple: [
+                    ["Bbm", "-o-"],
+                    ["Ab", "ri-"],
+                    ["Eb", "a"],
+                  ],
+                },
+                {
+                  label: "bar 105",
+                  full: [
+                    ["Ab/C", "in ex-"],
+                    ["Db", "cel-sis"],
+                  ],
+                  simple: [
+                    ["Ab", "in ex-"],
+                    ["Db", "cel-sis"],
+                  ],
+                },
+                {
+                  label: "bar 106",
+                  full: [
+                    ["Ab/Eb", "De-"],
+                    ["Eb", "o"],
+                  ],
+                  simple: [
+                    ["Ab", "De-"],
+                    ["Eb", "o"],
+                  ],
+                },
+              ],
+            },
+            {
+              name: "Last-time tag",
+              time: "3:32",
+              bars: "107–111",
+              cue: "In excelsis Deo echo. Outro cue on the track at bar 111.",
+              sheet: [
+                {
+                  label: "bars 107–108",
+                  boxes: {
+                    full: [
+                      ["Fm7", "Eb/G"],
+                      ["Ab", "Bbm"],
+                    ],
+                    simple: [
+                      ["Fm", "Eb"],
+                      ["Ab", "Bbm"],
+                    ],
+                  },
+                },
+                {
+                  label: "bars 109–111",
+                  boxes: {
+                    full: [
+                      ["Fm7", "Eb/G", "Ab", "Bbm"],
+                      ["Ab/Eb"],
+                      ["Eb"],
+                    ],
+                    simple: [
+                      ["Fm", "Eb", "Ab", "Bbm"],
+                      ["Ab"],
+                      ["Eb"],
+                    ],
+                  },
+                },
               ],
             },
             {
               name: "Ending",
-              cue: "Instrumental.",
-              lines: [
-                ["Ab", "Gb", "Db/F"],
-                ["Ab", "Ab/C", "Gb/Bb", "Gb", "Db/F", "Ab"],
+              time: "3:42",
+              bars: "112–120",
+              cue: "Slow down.",
+              sheet: [
+                {
+                  label: "bars 112–120",
+                  boxes: {
+                    full: [
+                      ["Ab"],
+                      ["Gb", "Db/F"],
+                      ["Ab", "Ab/C", "Gb/Bb"],
+                      ["Gb", "Db/F"],
+                      ["Ab"],
+                    ],
+                    simple: [
+                      ["Ab"],
+                      ["Gb", "Db"],
+                      ["Ab", "Gb"],
+                      ["Gb", "Db"],
+                      ["Ab"],
+                    ],
+                  },
+                  aside: "Hold the last Ab and let it ring.",
+                },
               ],
             },
           ],
         },
       ],
-      note: "Chord placement is a best read of the band chart; check against the rehearsal track.",
+      note: "Chords re-timed from the rehearsal track (1 bar = 2 s). Chords change every 1–2 bars, not every line.",
     },
     {
       type: "song",
