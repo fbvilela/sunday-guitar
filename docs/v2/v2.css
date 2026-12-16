@@ -1,0 +1,49 @@
+/* Version 2 extras on top of ../styles.css */
+#app { max-width: 980px; margin: 0 auto; padding: 12px 14px 60px; }
+nav.top { display: flex; flex-wrap: wrap; gap: 8px; position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; border-bottom: 1px solid var(--line); }
+nav.top a, nav.top span { padding: 9px 14px; border-radius: 999px; background: var(--chip); text-decoration: none; font-weight: 600; font-size: 16px; }
+nav.top a.menu { background: var(--brass); color: var(--bg); }
+nav.top .off { opacity: 0.35; }
+.hd h1 { font-family: var(--serif); font-size: 34px; margin: 6px 0; line-height: 1.15; }
+.kick { color: var(--brass); font-weight: 700; margin: 14px 0 0; text-transform: uppercase; letter-spacing: 0.06em; font-size: 13px; }
+.meta { color: var(--muted); margin: 0; font-size: 18px; }
+.cue { color: var(--muted); font-size: 15px; margin: 4px 0 10px; }
+.card { background: var(--raise); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin: 16px 0; box-shadow: var(--shadow); }
+.card h2 { margin: 0 0 4px; font-size: 22px; }
+.kh { margin: 14px 0 6px; font-size: 18px; color: var(--brass); }
+.shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+.shape { margin: 0; background: var(--raise-2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 6px; text-align: center; }
+.shape figcaption b { font-size: 22px; }
+.shape figcaption span { color: var(--muted); font-size: 14px; }
+.shape .notes { font-size: 13px; color: var(--muted); }
+svg.fb { width: 100%; max-width: 150px; display: block; margin: 0 auto; }
+svg.fb .str { stroke: var(--line); stroke-width: 1.2; }
+svg.fb .str.on { stroke: var(--ink); stroke-width: 1.6; }
+svg.fb .fr { stroke: var(--mark); stroke-width: 1; }
+svg.fb .sn { fill: var(--muted); font-size: 11px; text-anchor: middle; font-family: var(--font); }
+svg.fb .sn.on { fill: var(--ink); font-weight: 700; }
+svg.fb .fn { fill: var(--muted); font-size: 11px; font-family: var(--font); }
+svg.fb .dot { fill: var(--ivory); stroke: var(--ink); stroke-width: 1; }
+svg.fb .dot.root { fill: var(--brass); }
+svg.fb .dl { fill: var(--dot-ink); font-size: 9.5px; font-weight: 700; text-anchor: middle; font-family: var(--font); }
+svg.fb .fg { fill: var(--brass); font-size: 12px; font-weight: 700; text-anchor: middle; font-family: var(--font); }
+.flowhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tog select { font-size: 17px; padding: 6px 10px; border-radius: 10px; background: var(--chip); color: var(--ink); border: 1px solid var(--line); }
+.sec { border-top: 1px solid var(--line); padding: 10px 0 6px; }
+.sec h3 { margin: 0 0 4px; font-size: 19px; }
+.sec h3 small { color: var(--muted); font-weight: 500; font-size: 14px; }
+.line { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+.chip { display: inline-flex; flex-direction: column; align-items: center; min-width: 64px; padding: 6px 10px; border-radius: 12px; background: var(--chip); border: 1px solid var(--line); }
+.chip .c { font-size: 22px; font-weight: 700; }
+.chip .p { font-size: 12px; color: var(--brass); }
+.chip .n { font-size: 14px; color: var(--muted); }
+.lyr { display: flex; flex-wrap: wrap; align-items: flex-end; margin: 8px 0; font-size: 21px; }
+.seg { display: inline-flex; flex-direction: column; white-space: pre; }
+.seg .over { color: var(--brass); font-size: 17px; min-height: 1.3em; padding-right: 6px; }
+.seg .over small { color: var(--muted); font-size: 12px; font-weight: 500; }
+.seg .w { font-family: var(--serif); }
+.songlist { font-size: 20px; padding-left: 26px; }
+.songlist li { margin: 12px 0; }
+.songlist a { text-decoration: none; }
+.songlist span { color: var(--muted); font-size: 16px; }
+@media (max-width: 520px) { .lyr { font-size: 19px; } .hd h1 { font-size: 28px; } }
