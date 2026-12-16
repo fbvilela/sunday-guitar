@@ -129,9 +129,11 @@ function renderSong(s, idx) {
       const meta = [];
       if (sec.time) meta.push(sec.time);
       if (sec.bars) meta.push("bars " + sec.bars);
-      if (sec.key !== lastKey) meta.push("key " + keyName(sec.key));
+      const changed = sec.key !== lastKey;
+      if (changed) meta.push("key " + keyName(sec.key));
       lastKey = sec.key;
       if (meta.length) head.append($("small", { text: "  " + meta.join(" \u00b7 ") }));
+      if (changed && s.keyBanners && s.keyBanners[sec.key]) box.append($("div", { class: "capo", text: s.keyBanners[sec.key] }));
       box.append(head);
       if (sec.cue) box.append($("p", { class: "cue", text: sec.cue }));
       for (const l of sec.lyrics || []) box.append(lyricLine(l, sec.info));
@@ -142,15 +144,18 @@ function renderSong(s, idx) {
   };
   const shapes = $("div");
   for (const [k, list] of Object.entries(s.shapes)) {
-    shapes.append($("h3", { class: "kh", text: "Key of " + keyName(k) + " \u2014 around fret " + Math.round(list.reduce((a, x) => a + x.pos, 0) / list.length) }));
+    if (s.keyBanners && s.keyBanners[k]) shapes.append($("div", { class: "capo", text: s.keyBanners[k] }));
+    shapes.append($("h3", { class: "kh", text: "Key of " + keyName(k) + (s.capo ? " shapes (capo " + s.capo + ")" : "") + " \u2014 around fret " + Math.round(list.reduce((a, x) => a + x.pos, 0) / list.length) }));
     shapes.append($("div", { class: "shapes" }, list.map(shapeCard)));
   }
   app.append(
     nav(idx),
+    s.capoBanner ? $("div", { class: "capo big", text: s.capoBanner }) : null,
+    s.capoNote ? $("p", { class: "cue", text: s.capoNote }) : null,
     $("header", { class: "hd" }, [
       $("p", { class: "kick", text: "Version 2 \u00b7 Song " + s.n + " of " + songs.length }),
       $("h1", { text: s.title }),
-      $("p", { class: "meta", text: [s.artist, "Key " + pretty(s.keyLabel), s.bpm ? s.bpm + " bpm" : "", s.meter].filter(Boolean).join(" \u00b7 ") }),
+      $("p", { class: "meta", text: [s.artist, s.capo ? "Capo " + s.capo + " \u00b7 sounds in " + pretty(s.keyLabel) : "Key " + pretty(s.keyLabel), s.bpm ? s.bpm + " bpm" : "", s.meter].filter(Boolean).join(" \u00b7 ") }),
       s.source ? $("p", { class: "cue", text: s.source }) : null,
     ]),
     $("section", { class: "card" }, [
@@ -160,7 +165,7 @@ function renderSong(s, idx) {
     ]),
     $("section", { class: "card" }, [
       $("div", { class: "flowhead" }, [$("h2", { text: "The song" }), toggle(drawFlow)]),
-      s.id === "hark" ? null : $("p", { class: "cue", text: "Chords only (no lyrics for copyrighted songs). (10) = the fret where the shape starts." }),
+      s.id === "hark" ? null : $("p", { class: "cue", text: "Chords only (no lyrics for copyrighted songs). (10) = the fret where the shape starts" + (s.capo ? ", counted from the capo (capo = 0)." : ".") }),
       flowWrap,
     ]),
     nav(idx)

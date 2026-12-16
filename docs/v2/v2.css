@@ -47,3 +47,6 @@ svg.fb .fg { fill: var(--brass); font-size: 12px; font-weight: 700; text-anchor:
 .songlist a { text-decoration: none; }
 .songlist span { color: var(--muted); font-size: 16px; }
 @media (max-width: 520px) { .lyr { font-size: 19px; } .hd h1 { font-size: 28px; } }
+
+.capo { background: var(--banner); color: var(--brass); border: 2px solid var(--brass); border-radius: 12px; padding: 10px 14px; margin: 12px 0 6px; font-weight: 700; font-size: 20px; }
+.capo.big { font-size: 24px; margin-top: 14px; }
