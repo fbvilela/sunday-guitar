@@ -50,3 +50,6 @@ svg.fb .fg { fill: var(--brass); font-size: 12px; font-weight: 700; text-anchor:
 
 .capo { background: var(--banner); color: var(--brass); border: 2px solid var(--brass); border-radius: 12px; padding: 10px 14px; margin: 12px 0 6px; font-weight: 700; font-size: 20px; }
 .capo.big { font-size: 24px; margin-top: 14px; }
+svg.fb .nut { stroke: var(--ink); stroke-width: 4; }
+svg.fb .ox { fill: var(--ink); font-size: 12px; font-weight: 700; text-anchor: middle; font-family: var(--font); }
+svg.fb .barre { fill: var(--brass); opacity: 0.85; }
