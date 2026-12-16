@@ -16,6 +16,7 @@ const prettyNum = (s) => String(s).replace(/b(\d)/g, "\u266d$1").replace(/#(\d)/
 const keyName = (k) => pretty(k);
 
 let mode = "chords";
+let openMode = false;
 try { if (localStorage.getItem("sg-v2-mode") === "numbers") mode = "numbers"; } catch {}
 
 const SN = "EADGBe";
@@ -51,6 +52,59 @@ function diagram(shape) {
   return svg;
 }
 
+
+function openDiagram(shape) {
+  const W = 132, H = 150, left = 22, top = 30, gap = 18, fh = 26;
+  const fretted = shape.frets.filter((f) => f !== "x" && f !== "0").map(Number);
+  const base = fretted.length && Math.max(...fretted) > 4 ? Math.min(...fretted) : 1;
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  svg.setAttribute("class", "fb open");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", shape.name + " " + shape.frets.join(""));
+  const mk = (t, a, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.append(e); return e; };
+  for (let i = 0; i < 6; i++) {
+    const x = left + i * gap;
+    mk("line", { x1: x, y1: top, x2: x, y2: top + 4 * fh, class: "str on" });
+    mk("text", { x: x, y: top + 4 * fh + 16, class: "sn on" }, "EADGBe"[i]);
+    const f = shape.frets[i];
+    if (f === "x" || f === "0") mk("text", { x: x, y: top - 7, class: "ox" }, f === "x" ? "\u00d7" : "\u25cb");
+  }
+  for (let f = 0; f <= 4; f++) mk("line", { x1: left, y1: top + f * fh, x2: left + 5 * gap, y2: top + f * fh, class: f === 0 && base === 1 ? "nut" : "fr" });
+  if (base > 1) mk("text", { x: left - 8, y: top + fh / 2 + 4, class: "fn", "text-anchor": "end" }, base + "fr");
+  else for (let f = 0; f < 4; f++) mk("text", { x: left + 5 * gap + 6, y: top + f * fh + fh / 2 + 4, class: "fn" }, String(f + 1));
+  if (shape.barre) {
+    const [bf, a, b] = shape.barre;
+    const y = top + (bf - base) * fh + fh / 2;
+    mk("rect", { x: left + a * gap - 8, y: y - 8, width: (b - a) * gap + 16, height: 16, rx: 8, class: "barre" });
+  }
+  shape.frets.forEach((f, i) => {
+    if (f === "x" || f === "0") return;
+    const x = left + i * gap;
+    const y = top + (Number(f) - base) * fh + fh / 2;
+    const fg = shape.fingers[i];
+    if (shape.barre && Number(f) === shape.barre[0] && fg === "1") return;
+    mk("circle", { cx: x, cy: y, r: 8.5, class: "dot" });
+    mk("text", { x: x, y: y + 3.6, class: "dl" }, fg);
+  });
+  if (shape.barre) {
+    const [bf, a, b] = shape.barre;
+    const y = top + (bf - base) * fh + fh / 2;
+    mk("text", { x: left + ((a + b) / 2) * gap, y: y + 3.6, class: "dl" }, "1 barre");
+  }
+  return svg;
+}
+
+function openCard(shape) {
+  return $("figure", { class: "shape" }, [
+    $("figcaption", {}, [$("b", { text: pretty(shape.name) })]),
+    openDiagram(shape),
+    $("div", { class: "notes", text: shape.frets.join("") }),
+    $("div", { class: "notes", text: shape.notes.map(pretty).join(" ") }),
+  ]);
+}
+
 function shapeCard(shape) {
   return $("figure", { class: "shape" }, [
     $("figcaption", {}, [$("b", { text: pretty(shape.name) }), $("span", { text: " fret " + shape.pos })]),
@@ -67,7 +121,7 @@ function chip(sym, info) {
   const sub = mode === "numbers" ? pretty(sym) : prettyNum(i.num);
   return $("span", { class: "chip" }, [
     $("span", { class: "c", text: main }),
-    $("span", { class: "p", text: (i.simplified ? "play " + pretty(i.play) + " " : "") + "(" + i.pos + ")" }),
+    $("span", { class: "p", text: (i.simplified ? "play " + pretty(i.play) + " " : "") + (openMode ? "" : "(" + i.pos + ")") }),
     $("span", { class: "n", text: sub }),
   ]);
 }
@@ -117,6 +171,7 @@ function toggle(rerender) {
 }
 
 function renderSong(s, idx) {
+  openMode = !!s.openChords;
   const app = document.getElementById("app");
   app.innerHTML = "";
   const flowWrap = $("div");
@@ -145,31 +200,32 @@ function renderSong(s, idx) {
   const shapes = $("div");
   for (const [k, list] of Object.entries(s.shapes)) {
     if (s.keyBanners && s.keyBanners[k]) shapes.append($("div", { class: "capo", text: s.keyBanners[k] }));
-    shapes.append($("h3", { class: "kh", text: "Key of " + keyName(k) + (s.capo ? " shapes (capo " + s.capo + ")" : "") + " \u2014 around fret " + Math.round(list.reduce((a, x) => a + x.pos, 0) / list.length) }));
-    shapes.append($("div", { class: "shapes" }, list.map(shapeCard)));
+    shapes.append($("h3", { class: "kh", text: s.openChords ? "Key of " + keyName(k) + " \u2014 open chords" : "Key of " + keyName(k) + (s.capo ? " shapes (capo " + s.capo + ")" : "") + " \u2014 around fret " + Math.round(list.reduce((a, x) => a + x.pos, 0) / list.length) }));
+    shapes.append($("div", { class: "shapes" }, list.map((x) => (x.open ? openCard(x) : shapeCard(x)))));
   }
   app.append(
+    ...[
     nav(idx),
     s.capoBanner ? $("div", { class: "capo big", text: s.capoBanner }) : null,
     s.capoNote ? $("p", { class: "cue", text: s.capoNote }) : null,
     $("header", { class: "hd" }, [
       $("p", { class: "kick", text: "Version 2 \u00b7 Song " + s.n + " of " + songs.length }),
       $("h1", { text: s.title }),
-      $("p", { class: "meta", text: [s.artist, s.capo ? "Capo " + s.capo + " \u00b7 sounds in " + pretty(s.keyLabel) : "Key " + pretty(s.keyLabel), s.bpm ? s.bpm + " bpm" : "", s.meter].filter(Boolean).join(" \u00b7 ") }),
+      $("p", { class: "meta", text: [s.artist, s.headerKey ? s.headerKey : s.capo ? "Capo " + s.capo + " \u00b7 sounds in " + pretty(s.keyLabel) : "Key " + pretty(s.keyLabel), s.bpm ? s.bpm + " bpm" : "", s.meter].filter(Boolean).join(" \u00b7 ") }),
       s.source ? $("p", { class: "cue", text: s.source }) : null,
     ]),
     $("section", { class: "card" }, [
       $("h2", { text: "Shapes for this song" }),
-      $("p", { class: "cue", text: "Three notes each, on three neighbouring strings. Gold dot = root. Numbers under the strings = fingers. Learn these first, then follow the song below. 7ths, add9s, sus2s and slash chords are played as the plain triad (marked \u201cplay \u2026\u201d)." }),
+      $("p", { class: "cue", text: s.openChords ? "Standard open (cowboy) chords. \u25cb = open string, \u00d7 = don't play that string, numbers in the dots = fingers, \"barre\" = one finger across. 7ths, add9s and sus chords are played as the plain open chord (marked \"play \u2026\")." : "Three notes each, on three neighbouring strings. Gold dot = root. Numbers under the strings = fingers. Learn these first, then follow the song below. 7ths, add9s, sus2s and slash chords are played as the plain triad (marked \u201cplay \u2026\u201d)." }),
       shapes,
     ]),
     $("section", { class: "card" }, [
       $("div", { class: "flowhead" }, [$("h2", { text: "The song" }), toggle(drawFlow)]),
-      s.id === "hark" ? null : $("p", { class: "cue", text: "Chords only (no lyrics for copyrighted songs). (10) = the fret where the shape starts" + (s.capo ? ", counted from the capo (capo = 0)." : ".") }),
+      s.id === "hark" ? null : $("p", { class: "cue", text: "Chords only (no lyrics for copyrighted songs). (10) = the fret where the shape starts" + (s.openChords ? ". Where a chord is simplified, it says which open chord to play." : s.capo ? ", counted from the capo (capo = 0)." : ".") }),
       flowWrap,
     ]),
     nav(idx)
-  );
+  ].filter((x) => x != null));
   drawFlow();
   document.title = s.title + " \u00b7 V2";
 }
