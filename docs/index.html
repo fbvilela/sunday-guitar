@@ -1,81 +1,27 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#100e0c" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Sunday guitar" />
-    <title>Sunday guitar</title>
-    <link id="css" rel="stylesheet" href="styles.css" />
-    <style>
-      html { background: #100e0c; color: #f6f1e7; }
-      html[data-theme="light"] { background: #f4efe4; color: #1c1814; }
-    </style>
-    <script>
-      (() => {
-        let theme = "dark";
-        try {
-          const saved = localStorage.getItem("sg-theme");
-          if (saved === "light" || saved === "dark") theme = saved;
-          else if (matchMedia("(prefers-color-scheme: light)").matches) theme = "light";
-        } catch {
-          /* keep dark */
-        }
-        document.documentElement.dataset.theme = theme;
-        const meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", theme === "light" ? "#f4efe4" : "#100e0c");
-      })();
-    </script>
-  </head>
-  <body>
-    <a href="v2/" style="position:fixed;top:10px;right:10px;z-index:50;padding:8px 14px;border-radius:999px;background:#f0c36a;color:#100e0c;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">Version 2 &rarr;</a>
-    <div id="app" class="loading">Loading the set…</div>
-    <noscript>This guide needs JavaScript to show the chords.</noscript>
-    <script>
-      const root = new URL(".", location.href);
-
-      const loadGuide = async () => {
-        let build = "dev";
-        try {
-          const res = await fetch(new URL("version.json", root), { cache: "no-store" });
-          if (res.ok) {
-            const data = await res.json();
-            if (data.build) build = data.build;
-          }
-        } catch {
-          /* local file or offline: still try the modules */
-        }
-        document.body.dataset.build = build;
-        const css = document.getElementById("css");
-        css.href = new URL(`styles.css?v=${encodeURIComponent(build)}`, root).href;
-        const script = document.createElement("script");
-        script.type = "module";
-        script.src = new URL(`guide.js?v=${encodeURIComponent(build)}`, root).href;
-        script.onerror = () => {
-          const app = document.getElementById("app");
-          app.textContent = "The guide did not load. Check the connection and reload.";
-        };
-        document.body.append(script);
-      };
-
-      document.addEventListener("visibilitychange", async () => {
-        if (document.visibilityState !== "visible") return;
-        try {
-          const res = await fetch(new URL("version.json", root), { cache: "no-store" });
-          if (!res.ok) return;
-          const data = await res.json();
-          if (data.build && document.body.dataset.build && data.build !== document.body.dataset.build) {
-            location.reload();
-          }
-        } catch {
-          /* ignore */
-        }
-      });
-
-      loadGuide();
-    </script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="referrer" content="no-referrer">
+  <title>Sunday Guitar · 20 December 2026</title>
+  <link rel="stylesheet" href="chart.css">
+  <script type="module" src="chart.js"></script>
+</head>
+<body>
+  <nav aria-label="Chart controls">
+    <div class="tools">
+      <svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor">
+        <path d="M9 7 28 3v19a5.5 4.5 -15 1 1-3-4V10l-13 3v12a5.5 4.5 -15 1 1-3-4Z"/>
+      </svg>
+      <strong>Sunday <time datetime="2026-12-20">20 Dec</time></strong>
+      <select aria-label="Jump to song"></select>
+      <button aria-label="Smaller text">A−</button>
+      <button aria-label="Larger text">A+</button>
+    </div>
+  </nav>
+  <main>Loading charts…</main>
+  <noscript>Enable JavaScript to read the set.</noscript>
+</body>
 </html>
