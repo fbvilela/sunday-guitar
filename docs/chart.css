@@ -98,4 +98,3 @@ aside { font-size: 16px; padding: 14px 10px 24px; text-align: center; color: #45
   header { font-size: 15px }
   header span { margin-left: .5em; padding-left: .5em }
 }
-a { color: var(--blue); font-size: .75em; display: inline-block; padding: .5em 0 }

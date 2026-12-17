@@ -5,18 +5,6 @@ const main = document.querySelector('main')
 const picker = document.querySelector('select')
 const buttons = document.querySelectorAll('button')
 
-const higher = new URLSearchParams(location.search).get('hark') === 'F'
-const changes = { E:'F', 'F♯':'G', G:'A♭' }
-const up = { A:'Bb', 'A#':'B', B:'C', C:'Db', 'C#':'D', D:'Eb', 'D#':'E', E:'F', F:'F#', 'F#':'G', G:'Ab', 'G#':'A' }
-
-function transpose(body) {
-  // Only chord roots and slash basses move. The lyric text stays unchanged.
-  return body.split('\n').map(row => {
-    const shift = token => token.replace(/[A-G]#?/g, note => up[note])
-    return row.startsWith('|') ? shift(row) : row.replace(/\[[^\]]+\]/g, shift)
-  }).join('\n')
-}
-
 function chord(value) {
   return value.replace(/^([A-G][b#]?(?:m(?!aj))?)([^/]*)(.*)$/, '$1<sup>$2</sup>$3')
 }
@@ -40,7 +28,7 @@ songs.forEach((song, index) => {
   const { id, title, artist, keyLabel, bpm, meter } = song
   const noel = id === 'noel'
   const hark = id === 'hark'
-  const key = hark && !higher ? 'Key E → F♯ → G' : noel ? 'Capo 3 · D → E shapes' : 'Key ' + keyLabel
+  const key = hark ? 'Key E → F♯ → G' : noel ? 'Capo 3 · D → E shapes' : 'Key ' + keyLabel
   picker.add(new Option((index+1) + '. ' + title, id))
   const sections = charts[id]
   const article = document.createElement('article')
@@ -48,11 +36,10 @@ songs.forEach((song, index) => {
   article.innerHTML = `
     <h1>${title}</h1>
     <div class="artist">${artist}${noel ? ' &amp; Stanaj · Sounds F → G' : ''}</div>
-    ${hark ? '<a href="?hark=' + (higher ? 'E' : 'F') + '#hark">Switch to ' + (higher ? 'E → F♯ → G' : 'F → G → A♭') + '</a>' : ''}
     <header><strong>${key}</strong><span>${noel ? 63 : bpm} BPM</span><span>${meter}</span></header>
     ${sections.map(([name, body, change]) => `
-      ${change ? '<div class="change">Key change → ' + (hark && higher ? changes[change] : change) + '</div>' : ''}
-      <section><h2>${name}</h2>${(hark && higher ? transpose(body) : body).split('\n').map(line).join('')}</section>
+      ${change ? '<div class="change">Key change → ' + change + '</div>' : ''}
+      <section><h2>${name}</h2>${body.split('\n').map(line).join('')}</section>
     `).join('')}`
   main.append(article)
   if (id === 'praised' || id === 'hallelujah') {

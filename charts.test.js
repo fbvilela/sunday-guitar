@@ -13,3 +13,4 @@ const final = charts.noel.at(-1)
 assert.match(final[2], /E shapes/)
 assert.deepEqual([...final[1].matchAll(/\[(.+?)\]/g)].map(m => m[1]),
   'E B C#m E/G# A C#m B C#m A D A/C# B E B C#m E/G# A A/C# B C#m A B A B/A A Amaj9'.split(' '))
+assert.deepEqual(charts.hark.map(section => section[2]).filter(Boolean), ['F♯', 'G'])
