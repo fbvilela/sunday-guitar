@@ -8,9 +8,11 @@ for (const { id } of songs) {
   for (const [, body] of charts[id]) assert.doesNotMatch(body.replace(/\[[^\]]+\]/g, ''), /[\[\]]/)
 }
 
-// The last line includes Bb before C/Bb on the Music Stand chart.
+// Only the final chorus switches from capo shapes to concert pitch.
+assert.match(charts.noel[0][1], /D5/)
+assert.match(charts.noel.at(-2)[1], /\[Asus\]el \[A\]$/)
 const final = charts.noel.at(-1)
-assert.match(final[2], /E shapes/)
+assert.match(final[2], /G · Concert pitch/)
 assert.deepEqual([...final[1].matchAll(/\[(.+?)\]/g)].map(m => m[1]),
-  'E B C#m E/G# A C#m B C#m A D A/C# B E B C#m E/G# A A/C# B C#m A B A B/A A Amaj9'.split(' '))
+  'G D Em G/B C Em D Em C F C/E D G D Em G/B C C/E D Em C D C D/C C Cmaj9'.split(' '))
 assert.deepEqual(charts.hark.map(section => section[2]).filter(Boolean), ['F♯', 'G'])

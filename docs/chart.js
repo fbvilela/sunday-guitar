@@ -1,4 +1,4 @@
-import charts from './charts.js'
+import charts from './charts.js?v=2'
 import { songs } from './v2/data.js'
 
 const main = document.querySelector('main')
@@ -28,7 +28,7 @@ songs.forEach((song, index) => {
   const { id, title, artist, keyLabel, bpm, meter } = song
   const noel = id === 'noel'
   const hark = id === 'hark'
-  const key = hark ? 'Key E → F♯ → G' : noel ? 'Capo 3 · D → E shapes' : 'Key ' + keyLabel
+  const key = hark ? 'Key E → F♯ → G' : noel ? 'Capo 3 · D shapes → G (concert)' : 'Key ' + keyLabel
   picker.add(new Option((index+1) + '. ' + title, id))
   const sections = charts[id]
   const article = document.createElement('article')

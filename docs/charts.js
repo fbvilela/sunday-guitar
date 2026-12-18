@@ -162,12 +162,12 @@ He is [D]born, [A]He [Bm]is born
 [D/F#]Hope for [G]all, now [G/B]go [A]and tell
 He has [Bm]come to save [G]the world
 We sing No-[Asus]el [A]`],
-['Final chorus',`No-[E]el, [B]no-[C#m]el, [E/G#]no-[A]el, [C#m]no-[B]el
-The King of [C#m]kings and Lord [A]of lords
-Emma-[D]nuel [A/C#] [B]
-No-[E]el, [B]no-[C#m]el, [E/G#]no-[A]el, [A/C#]no-[B]el
-He has [C#m]come to save [A]the world
-We [B]sing [A]Noel, [B/A] [A](noel), (no-[Amaj9]el)`,'E shapes · Capo 3 · Sounds G']
+['Final chorus',`No-[G]el, [D]no-[Em]el, [G/B]no-[C]el, [Em]no-[D]el
+The King of [Em]kings and Lord [C]of lords
+Emma-[F]nuel [C/E] [D]
+No-[G]el, [D]no-[Em]el, [G/B]no-[C]el, [C/E]no-[D]el
+He has [Em]come to save [C]the world
+We [D]sing [C]Noel, [D/C] [C](noel), (no-[Cmaj9]el)`,'G · Concert pitch']
 ],
 hallelujah: [
 ['Intro ×2','| Em C | G | Em C2(no3) | G |'],
