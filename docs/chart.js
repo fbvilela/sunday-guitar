@@ -49,22 +49,73 @@ songs.forEach((song, index) => {
 })
 
 const articles = [...document.querySelectorAll('article')]
-picker.onchange = () => document.getElementById(picker.value).scrollIntoView()
-function sync() {
-  const active = articles.filter(a => a.getBoundingClientRect().top <= 95).pop()
-  picker.value = (active || articles[0]).id
-}
-addEventListener('scroll', sync, { passive: true })
-addEventListener('resize', sync)
+const rows = [...main.querySelectorAll('h1, h2, .line, .bars, .change, aside')]
 let size = 100
-buttons.forEach((button, index) => button.onclick = () => {
-  const anchor = [...document.querySelectorAll('h1, h2, .line, .bars')].find(el => el.getBoundingClientRect().top >= 115)
-  const top = anchor?.getBoundingClientRect().top
-  size += index ? 10 : -10
+let width = innerWidth
+let position
+
+picker.onchange = () => {
+  const target = document.getElementById(picker.value)
+  picker.blur()
+  target.scrollIntoView()
+}
+
+function sync() {
+  // A rotation may deliver a scroll event before resize. Keep the old row until resize.
+  if (width !== innerWidth) return
+  const active = articles.filter(a => a.getBoundingClientRect().top <= 95).pop()
+  if (picker.value !== active?.id) picker.value = (active || articles[0]).id
+  let row = position?.row ?? 0
+  while (row > 0 && rows[row - 1].getBoundingClientRect().top >= 115) row--
+  while (row < rows.length - 1 && rows[row].getBoundingClientRect().top < 115) row++
+  position = { row, top: rows[row].getBoundingClientRect().top, size }
+}
+
+function restore(place) {
+  const anchor = rows[place?.row]
+  if (anchor) scrollBy(0, Math.round(anchor.getBoundingClientRect().top - place.top))
+  sync()
+}
+
+function save() {
+  if (position) history.replaceState(position, '')
+}
+
+history.scrollRestoration = 'manual'
+addEventListener('scroll', sync, { passive: true })
+addEventListener('scrollend', save)
+addEventListener('pagehide', save)
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) save()
+})
+addEventListener('resize', () => {
+  if (width === innerWidth) return
+  width = innerWidth
+  restore(position)
+})
+
+function setSize(value) {
+  size = value
   main.style.fontSize = size + '%'
   buttons[0].disabled = size <= 80
   buttons[1].disabled = size >= 150
-  if (anchor) scrollBy(0, anchor.getBoundingClientRect().top - top)
+}
+
+buttons.forEach((button, index) => button.onclick = () => {
+  sync()
+  setSize(size + (index ? 10 : -10))
+  restore(position)
 })
-articles.find(a => a.id === location.hash.slice(1))?.scrollIntoView()
-sync()
+
+if (history.state?.row != null) {
+  setSize(history.state.size)
+  restore(history.state)
+} else {
+  const song = articles.find(a => a.id === location.hash.slice(1))
+  if (song) {
+    // WebKit reapplies a fragment after restoring scroll on reload.
+    history.replaceState(null, '', location.pathname + location.search)
+    song.scrollIntoView()
+  }
+  sync()
+}
