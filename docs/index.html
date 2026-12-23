@@ -5,23 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="referrer" content="no-referrer">
-  <title>Sunday Guitar · 20 December 2026</title>
-  <link rel="stylesheet" href="chart.css">
-  <script type="module" src="chart.js?v=3"></script>
+  <title>O Holy Night / Holy Forever · Sunday Guitar</title>
+  <link rel="stylesheet" href="chart.css?v=4">
+  <script type="module" src="chart.js?v=4"></script>
 </head>
 <body>
   <nav aria-label="Chart controls">
     <div class="tools">
-      <svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor">
-        <path d="M9 7 28 3v19a5.5 4.5 -15 1 1-3-4V10l-13 3v12a5.5 4.5 -15 1 1-3-4Z"/>
-      </svg>
-      <strong>Sunday <time datetime="2026-12-20">20 Dec</time></strong>
-      <select aria-label="Jump to song"></select>
-      <button aria-label="Smaller text">A−</button>
-      <button aria-label="Larger text">A+</button>
+      <strong>Sunday Guitar</strong>
+      <div class="group" role="group" aria-label="Key">
+        <button id="down" aria-label="Down a semitone">−</button>
+        <output id="key" aria-label="Current key">A</output>
+        <button id="up" aria-label="Up a semitone">+</button>
+      </div>
+      <div class="group" role="group" aria-label="Text size">
+        <button id="smaller" aria-label="Smaller text">A−</button>
+        <button id="larger" aria-label="Larger text">A+</button>
+      </div>
     </div>
   </nav>
-  <main>Loading charts…</main>
-  <noscript>Enable JavaScript to read the set.</noscript>
+  <main>Loading chart…</main>
+  <noscript>Enable JavaScript to read the chart.</noscript>
 </body>
 </html>

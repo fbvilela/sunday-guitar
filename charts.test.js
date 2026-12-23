@@ -1,18 +1,29 @@
 import assert from 'node:assert/strict'
-import { songs } from './docs/v2/data.js'
-import charts from './docs/charts.js'
+import song from './docs/song.js'
+import { shiftKey, transpose } from './docs/transpose.js'
 
-assert.equal(songs.length, 6)
-for (const { id } of songs) {
-  assert.ok(charts[id].some(([, body]) => /\[.+?\]\w/.test(body)), id)
-  for (const [, body] of charts[id]) assert.doesNotMatch(body.replace(/\[[^\]]+\]/g, ''), /[\[\]]/)
+const bodies = song.parts.flatMap(part => part.sections.map(([, body]) => body))
+for (const body of bodies) assert.doesNotMatch(body.replace(/\[[^\]]+\]/g, ''), /[\[\]]/)
+
+const chords = [...new Set(bodies.flatMap(body => body.startsWith('|')
+  ? body.split(' ').filter(part => part !== '|')
+  : [...body.matchAll(/\[(.+?)\]/g)].map(match => match[1])))]
+
+// One semitone down must reproduce the official Ab chart.
+assert.deepEqual(new Set(chords.map(chord => transpose(chord, 'A', 'Ab'))),
+  new Set('Ab Eb/G Db Eb G7 Cm Fm Bbm Ab/C'.split(' ')))
+assert.equal(transpose('A/C#', 'A', 'Bb'), 'Bb/D')
+assert.equal(transpose('G#7', 'A', 'G'), 'F#7')
+
+// Twelve steps either way pass through every key and return to A.
+for (const step of [1, -1]) {
+  const keys = new Set()
+  let key = song.key
+  for (let i = 0; i < 12; i++) {
+    key = shiftKey(key, step)
+    keys.add(key)
+    for (const chord of chords) assert.equal(transpose(transpose(chord, 'A', key), key, 'A'), chord)
+  }
+  assert.equal(key, 'A')
+  assert.equal(keys.size, 12)
 }
-
-// Only the final chorus switches from capo shapes to concert pitch.
-assert.match(charts.noel[0][1], /D5/)
-assert.match(charts.noel.at(-2)[1], /\[Asus\]el \[A\]$/)
-const final = charts.noel.at(-1)
-assert.match(final[2], /G · Concert pitch/)
-assert.deepEqual([...final[1].matchAll(/\[(.+?)\]/g)].map(m => m[1]),
-  'G D Em G/B C Em D Em C F C/E D G D Em G/B C C/E D Em C D C D/C C Cmaj9'.split(' '))
-assert.deepEqual(charts.hark.map(section => section[2]).filter(Boolean), ['F♯', 'G'])

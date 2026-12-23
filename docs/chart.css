@@ -26,9 +26,11 @@ nav {
   gap: 6px;
   font-size: 17px;
 }
-svg { color: #85d4ff }
-time { font-weight: 400; color: #c9dceb }
-button, select {
+.group { display: flex; align-items: center; gap: 4px }
+.group:first-of-type { margin-left: auto }
+.group + .group { margin-left: 18px }
+output { min-width: 2.2em; text-align: center; font-size: 22px; font-weight: 700; color: #85d4ff }
+button {
   height: 44px;
   border: 0;
   border-radius: 7px;
@@ -37,19 +39,19 @@ button, select {
   font: inherit;
   font-weight: 600;
 }
-button { width: 46px }
+button { width: 48px; touch-action: manipulation }
 button:disabled { opacity: .5 }
-select { min-width: 0; flex: 1; margin: 0 8px 0 24px; padding-inline: 12px; text-overflow: ellipsis }
-option { background: white; color: var(--ink) }
 main { max-width: 970px; margin: auto }
 article {
   background: white;
   padding: 1.45em clamp(16px, 5vw, 64px) 2em;
-  scroll-margin-top: var(--bar);
   margin-bottom: 14px;
 }
 h1 { margin: 0; font-size: 1.55em; letter-spacing: -.035em; line-height: 1.08 }
 .artist { font-size: .78em; color: #526275; margin: .35em 0 .5em }
+.artist a { color: var(--blue) }
+.part + .part { margin-top: 2.4em }
+.key { font-style: normal }
 header {
   position: sticky;
   top: var(--bar);
@@ -80,21 +82,13 @@ b, .bars {
   font-weight: 750;
   color: var(--blue);
 }
-b { padding-right: .24em; text-align: left }
+b { white-space: nowrap; padding-right: .24em; text-align: left }
 sup { font-size: .72em; vertical-align: .33em; line-height: 0 }
 .bars { word-spacing: .47em; line-height: 1.6 }
-.change {
-  background: #fff1ca;
-  color: #733d03;
-  padding: .55em .75em;
-  margin-top: 1.4em;
-  font-weight: 700;
-  border-left: 4px solid #de8b13;
-}
-aside { font-size: 16px; padding: 14px 10px 24px; text-align: center; color: #45556a }
 @media (max-width: 680px) {
-  svg, .tools strong { display: none }
-  select { margin: 0 }
+  .tools strong { display: none }
+  .group:first-of-type { margin-left: 0 }
+  .group + .group { margin-left: auto }
   header { font-size: 15px }
   header span { margin-left: .5em; padding-left: .5em }
 }
