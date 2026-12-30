@@ -5,26 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="referrer" content="no-referrer">
-  <title>O Holy Night / Holy Forever · Sunday Guitar</title>
-  <link rel="stylesheet" href="chart.css?v=4">
-  <script type="module" src="chart.js?v=4"></script>
+  <title>I've Witnessed It · Can't Help But Praise · Sunday Guitar</title>
+  <link rel="stylesheet" href="chart.css?v=5">
+  <script type="module" src="chart.js?v=5"></script>
 </head>
 <body>
-  <nav aria-label="Chart controls">
-    <div class="tools">
-      <strong>Sunday Guitar</strong>
-      <div class="group" role="group" aria-label="Key">
-        <button id="down" aria-label="Down a semitone">−</button>
-        <output id="key" aria-label="Current key">A</output>
-        <button id="up" aria-label="Up a semitone">+</button>
-      </div>
-      <div class="group" role="group" aria-label="Text size">
-        <button id="smaller" aria-label="Smaller text">A−</button>
-        <button id="larger" aria-label="Larger text">A+</button>
-      </div>
-    </div>
+  <nav>
+    <strong>Sunday Guitar</strong>
+    <label class="button">Choose PDFs<input id="files" type="file" accept="application/pdf,.pdf" multiple disabled></label>
   </nav>
-  <main>Loading chart…</main>
-  <noscript>Enable JavaScript to read the chart.</noscript>
+  <p id="status" role="status"></p>
+  <main></main>
+  <noscript>Enable JavaScript to read the charts.</noscript>
 </body>
 </html>
