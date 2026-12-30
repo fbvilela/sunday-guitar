@@ -1,8 +1,8 @@
-import { songs, identify } from './songs.js?v=5'
-import { findChords } from './chords.js?v=5'
-import { drawPage, openPdf, pageText, readPage } from './pdf.js?v=5'
-import { fontScale, numbersLayer } from './numbers.js?v=5'
-import * as store from './store.js?v=5'
+import { songs, identify } from './songs.js?v=6'
+import { findChords } from './chords.js?v=6'
+import { drawPage, openPdf, pageText, readPage } from './pdf.js?v=6'
+import { fontScale, numbersLayer } from './numbers.js?v=6'
+import * as store from './store.js?v=6'
 
 const BAR = 60
 const main = document.querySelector('main')

@@ -1,4 +1,4 @@
-import { printed, toNumbers } from './chords.js?v=5'
+import { printed, toNumbers } from './chords.js?v=6'
 
 const SVG = 'http://www.w3.org/2000/svg'
 const PAD = 1
