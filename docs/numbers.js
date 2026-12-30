@@ -1,4 +1,4 @@
-import { printed, toNumbers } from './chords.js?v=6'
+import { printed, toNumbers } from './chords.js?v=7'
 
 const SVG = 'http://www.w3.org/2000/svg'
 const PAD = 1
@@ -39,8 +39,9 @@ export function numbersLayer(chords, { width, height }, scale, { font, key }) {
     const right = Math.max(...boxes.map(box => box.right)) + PAD
     const top = Math.max(...boxes.map(box => box.top)) + PAD
     // Lyrics sit just under a slash or bracket. Other chords leave room for a wider margin.
-    const bottom = Math.min(...boxes.map(box => box.bottom - .4), runs[0].y - PAD)
-    layer.append(element('rect', { x: left, y: height - top, width: right - left, height: top - bottom, fill: 'white' }))
+    const bottom = Math.min(...boxes.map(box => box.bottom - .33), runs[0].y - PAD)
+    // A soft edge would let the foot of a slash show through, so cover whole pixels.
+    layer.append(element('rect', { x: left, y: height - top, width: right - left, height: top - bottom, fill: 'white', 'shape-rendering': 'crispEdges' }))
 
     const label = element('text', { x: runs[0].x, y: height - runs[0].y, 'font-family': font })
     let y = runs[0].y

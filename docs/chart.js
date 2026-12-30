@@ -1,8 +1,8 @@
-import { songs, identify } from './songs.js?v=6'
-import { findChords } from './chords.js?v=6'
-import { drawPage, openPdf, pageText, readPage } from './pdf.js?v=6'
-import { fontScale, numbersLayer } from './numbers.js?v=6'
-import * as store from './store.js?v=6'
+import { songs, identify } from './songs.js?v=7'
+import { findChords } from './chords.js?v=7'
+import { drawPage, openPdf, pageText, readPage } from './pdf.js?v=7'
+import { fontScale, numbersLayer } from './numbers.js?v=7'
+import * as store from './store.js?v=7'
 
 const BAR = 60
 const main = document.querySelector('main')
@@ -50,7 +50,7 @@ async function show(song, pdf) {
     const size = page.getViewport({ scale: 1 })
     const element = document.createElement('div')
     element.className = 'page'
-    element.style.aspectRatio = `${size.width} / ${size.height}`
+    element.style.setProperty('--ratio', size.height / size.width)
     element.append(numbersLayer(chords[i], size, scale, song))
     return { page, element }
   })
@@ -71,7 +71,8 @@ async function drawPages() {
   const turn = ++drawing
   for (const { page, element } of songs.flatMap(song => open.get(song)?.pages ?? [])) {
     try {
-      const canvas = await drawPage(page, element.clientWidth * devicePixelRatio)
+      const [width, height] = [element.clientWidth, element.clientHeight].map(length => Math.round(length * devicePixelRatio))
+      const canvas = await drawPage(page, width, height)
       if (turn !== drawing) return
       element.querySelector('canvas')?.remove()
       element.prepend(canvas)
@@ -87,7 +88,7 @@ async function removeSong(song) {
   try {
     await store.remove(`pdf:${song.id}`)
   } catch {
-    return say(`${song.title} could not be removed from this device.`)
+    say(`${song.title} is closed, but this device's storage could not be reached. If a copy was saved, it will open again next time.`)
   }
   const { close } = open.get(song)
   open.delete(song)
@@ -120,6 +121,8 @@ async function addFile(file) {
   }
 }
 
+document.getElementById('dismiss').onclick = () => say()
+
 input.onchange = async () => {
   const files = [...input.files]
   input.disabled = true
@@ -135,9 +138,15 @@ input.onchange = async () => {
 }
 
 async function restoreSong(song) {
+  let bytes, mode
   try {
-    const [bytes, mode] = await Promise.all([store.load(`pdf:${song.id}`), store.load(`mode:${song.id}`)])
-    if (mode) sections.get(song).dataset.mode = sections.get(song).querySelector('select').value = mode
+    [bytes, mode] = await Promise.all([store.load(`pdf:${song.id}`), store.load(`mode:${song.id}`)])
+  } catch (error) {
+    console.error(error)
+    return 'This device\'s storage could not be reached. Charts will still open, but you may need to choose them each time.'
+  }
+  if (mode) sections.get(song).dataset.mode = sections.get(song).querySelector('select').value = mode
+  try {
     if (bytes) await show(song, await openPdf(bytes))
   } catch (error) {
     console.error(error)
@@ -174,7 +183,7 @@ addEventListener('resize', () => {
 })
 
 history.scrollRestoration = 'manual'
-say(...(await Promise.all(songs.map(restoreSong))).filter(Boolean))
+say(...new Set((await Promise.all(songs.map(restoreSong))).filter(Boolean)))
 returnTo(history.state)
 keepPlace()
 addEventListener('scroll', keepPlace, { passive: true })

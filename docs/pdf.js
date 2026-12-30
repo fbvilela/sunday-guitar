@@ -56,11 +56,12 @@ export async function readPage(page) {
   }
 }
 
-export async function drawPage(page, width) {
+// Draws a page on a canvas of the given size in device pixels.
+export async function drawPage(page, width, height) {
   const canvas = document.createElement('canvas')
   const viewport = page.getViewport({ scale: width / page.getViewport({ scale: 1 }).width })
-  canvas.width = Math.round(viewport.width)
-  canvas.height = Math.round(viewport.height)
+  canvas.width = width
+  canvas.height = height
   await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise
   return canvas
 }

@@ -51,8 +51,11 @@ async function check() {
     })
     const drawn = () => page.waitForFunction(() => {
       const pages = [...document.querySelectorAll('.page')]
-      return pages.length === 6 && pages.every(({ clientWidth, children: [canvas] }) =>
-        canvas.matches('canvas') && Math.abs(canvas.width - clientWidth * devicePixelRatio) < 2)
+      // The canvas must match the page pixel for pixel, or the browser blurs it.
+      return pages.length === 6 && pages.every(page => {
+        const [canvas, { width, height }] = [page.children[0], page.getBoundingClientRect()]
+        return canvas.matches('canvas') && canvas.width === width * devicePixelRatio && canvas.height === height * devicePixelRatio
+      })
     })
     const pdf = (path, name) => ({ name, mimeType: 'application/pdf', buffer: readFileSync(path) })
 
@@ -119,13 +122,30 @@ async function check() {
     await page.locator('#files:enabled').waitFor({ state: 'attached' })
     assert.equal(await page.locator('.page').count(), 3)
 
-    // A chart still opens when the browser refuses to store it.
+    // A chart still opens, and can be closed, when the browser refuses to store it.
     const blocked = await browser.newPage({ ...devices['iPad Pro 11'], viewport: portrait })
     await blocked.addInitScript(() => { IDBFactory.prototype.open = () => { throw new Error('blocked') } })
+    blocked.on('dialog', dialog => dialog.accept())
+    const status = blocked.locator('#status')
+    const says = async message => {
+      assert.match(await status.textContent(), message)
+      const box = await status.boundingBox()
+      assert.ok(box.y >= 0 && box.y + box.height <= portrait.height, 'the message is off the screen')
+      await blocked.locator('#dismiss').click()
+      assert.equal(await status.isVisible(), false)
+    }
     await blocked.goto(url)
-    await blocked.locator('#files:enabled').setInputFiles(pdf(first, 'one.pdf'))
+    await blocked.locator('#files:enabled').waitFor({ state: 'attached' })
+    await says(/^This device's storage could not be reached\.[^\n]*$/)
+    await blocked.locator('#files').setInputFiles(pdf(first, 'one.pdf'))
     await blocked.locator('.page canvas').nth(2).waitFor()
-    assert.match(await blocked.locator('#status').textContent(), /could not be saved/)
+    await says(/could not be saved/)
+    await blocked.locator('.page').nth(2).scrollIntoViewIfNeeded()
+    await blocked.locator('select').first().selectOption('numbers')
+    await says(/choice could not be saved/)
+    await blocked.locator('.remove').click()
+    assert.equal(await blocked.locator('.page').count(), 0)
+    await says(/is closed, but/)
     console.log('All checks passed')
   } finally {
     await browser.close()
