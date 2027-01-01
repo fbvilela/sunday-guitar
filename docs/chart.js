@@ -1,8 +1,8 @@
-import { songs, identify } from './songs.js?v=7'
-import { findChords } from './chords.js?v=7'
-import { drawPage, openPdf, pageText, readPage } from './pdf.js?v=7'
-import { fontScale, numbersLayer } from './numbers.js?v=7'
-import * as store from './store.js?v=7'
+import { songs, identify } from './songs.js?v=8'
+import { findChords } from './chords.js?v=8'
+import { drawPage, openPdf, pageText, readPage } from './pdf.js?v=8'
+import { fontScale, numbersLayer } from './numbers.js?v=8'
+import * as store from './store.js?v=8'
 
 const BAR = 60
 const main = document.querySelector('main')
@@ -74,8 +74,13 @@ async function drawPages() {
       const [width, height] = [element.clientWidth, element.clientHeight].map(length => Math.round(length * devicePixelRatio))
       const canvas = await drawPage(page, width, height)
       if (turn !== drawing) return
-      element.querySelector('canvas')?.remove()
+      const old = element.querySelector('canvas')
       element.prepend(canvas)
+      if (old) {
+        old.remove()
+        // Safari limits total canvas memory and is slow to free it. An empty canvas frees it now.
+        old.width = old.height = 0
+      }
     } catch (error) {
       if (turn !== drawing) return
       throw error
