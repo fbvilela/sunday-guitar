@@ -62,8 +62,11 @@ select {
 #status { margin: 0; white-space: pre-line }
 section { max-width: 1200px; margin: 0 auto 14px }
 .pages { container-type: inline-size }
-/* A whole-pixel height keeps every page on the pixel grid, so its canvas is not resampled. */
-.page { position: relative; height: round(100cqw * var(--ratio), 1px); background: white; margin-bottom: 8px }
+.page { position: relative; aspect-ratio: 1 / var(--ratio); background: white; margin-bottom: 8px }
+/* A whole-pixel height keeps every page on the pixel grid, so its canvas is not resampled. Older iPads lack round(). */
+@supports (height: round(1cqw, 1px)) {
+  .page { aspect-ratio: auto; height: round(100cqw * var(--ratio), 1px) }
+}
 .page canvas, .page svg { position: absolute; top: 0; left: 0; width: 100% }
 .page canvas { height: 100% }
 .page text { font-weight: 700; font-kerning: none }
