@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Open Sans"; font-weight: 700; src: url("vendor/open-sans/open-sans-latin-700-normal.woff2") }
+  body { margin: 0 }
+  .page { position: relative; width: 612px; height: 792px }
+  canvas, svg { position: absolute; top: 0; left: 0; width: 100%; height: 100% }
+  text { font-weight: 700; font-kerning: none }
+  .chords svg { display: none }
+</style>
+<script type="module">
+  import { findChords } from './chords.js'
+  import { drawPage, openPdf, pageText, readPage } from './pdf.js'
+  import { fontScale, numbersLayer } from './numbers.js'
+  import { identify } from './songs.js'
+
+  // Lays out a PDF's pages with their numbers on top. Returns the song's id.
+  window.render = async base64 => {
+    const pdf = await openPdf(Uint8Array.from(atob(base64), letter => letter.charCodeAt(0)))
+    const song = identify(await pageText(pdf.pages[0]))
+    if (!song) return
+    const chords = findChords(await Promise.all(pdf.pages.map(readPage)))
+    await document.fonts.load(`bold 16px ${song.font}`)
+    const scale = fontScale(chords.flat(), song.font)
+    for (const [i, page] of pdf.pages.entries()) {
+      const element = document.createElement('div')
+      element.className = 'page'
+      const canvas = await drawPage(page, 612 * devicePixelRatio, 792 * devicePixelRatio)
+      element.append(canvas, numbersLayer(chords[i], { width: 612, height: 792 }, scale, song))
+      document.body.append(element)
+    }
+    return song.id
+  }
+</script>

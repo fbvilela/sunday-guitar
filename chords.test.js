@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
-import { findChords, printed, toNumbers } from './docs/chords.js'
-import { identify, songs } from './docs/songs.js'
+import { findChords, printed, toNumbers } from './build/chords.js'
+import { identify, songs } from './build/songs.js'
 
 const expected = {
   F: {

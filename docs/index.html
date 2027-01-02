@@ -1,23 +1,128 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="referrer" content="no-referrer">
-  <title>Sunday Guitar</title>
-  <link rel="stylesheet" href="chart.css?v=10">
-  <script type="module" src="chart.js?v=10"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="referrer" content="no-referrer">
+<title>Sunday Guitar</title>
+<style>
+body { margin: 0; background: #eef2f6; color: #151c26; font: 18px/24px "Helvetica Neue", Arial, sans-serif; -webkit-text-size-adjust: 100% }
+section { max-width: 1200px; margin: 0 auto 14px }
+header { position: -webkit-sticky; position: sticky; top: 0; z-index: 1; display: flex; align-items: center; height: 60px; box-sizing: border-box; padding: 0 16px; background: white; border-bottom: 2px solid }
+h2 { margin: 0 12px 0 0; font-size: 1em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+header span { color: #526275; white-space: nowrap }
+select { margin-left: auto; height: 44px; padding: 0 34px 0 12px; border: 1px solid #98a7b4; border-radius: 7px; background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23151c26' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center; color: inherit; font: inherit; font-weight: 600; -webkit-appearance: none }
+.page { position: relative; height: 0; padding-top: 129.412%; margin-bottom: 8px; background: white }
+.page img { position: absolute; top: 0; left: 0; width: 100%; height: 100% }
+.chords .numbers, .numbers .chords { display: none }
+#message { margin: 0; padding: 12px 16px }
+#message:empty { display: none }
+</style>
 </head>
 <body>
-  <nav>
-    <strong>Sunday Guitar</strong>
-  </nav>
-  <main></main>
-  <div id="message">
-    <p id="status" role="status"></p>
-    <button id="dismiss">OK</button>
-  </div>
-  <noscript>Enable JavaScript to read the charts.</noscript>
+<p id="message" role="status"></p>
+<section id="praise" class="chords">
+<header><h2>Can't Help But Praise</h2><span>Key D</span><select aria-label="Show"><option value="chords">Chords</option><option value="numbers">Nashville numbers</option></select></header>
+<div class="page"><img class="chords" decoding="sync" alt="Can't Help But Praise, page 1, chords" data-file="charts/praise-chords-1-f1a1a1cd.bin"><img class="numbers" decoding="sync" alt="Can't Help But Praise, page 1, numbers" data-file="charts/praise-numbers-1-2b53b883.bin"></div>
+<div class="page"><img class="chords" decoding="sync" alt="Can't Help But Praise, page 2, chords" data-file="charts/praise-chords-2-6af53eb7.bin"><img class="numbers" decoding="sync" alt="Can't Help But Praise, page 2, numbers" data-file="charts/praise-numbers-2-c650b352.bin"></div>
+<div class="page"><img class="chords" decoding="sync" alt="Can't Help But Praise, page 3, chords" data-file="charts/praise-chords-3-1df3a3d6.bin"><img class="numbers" decoding="sync" alt="Can't Help But Praise, page 3, numbers" data-file="charts/praise-numbers-3-ba90e921.bin"></div>
+</section>
+<section id="glory" class="chords">
+<header><h2>Come and Get Your Glory</h2><span>Key C</span><select aria-label="Show"><option value="chords">Chords</option><option value="numbers">Nashville numbers</option></select></header>
+<div class="page"><img class="chords" decoding="sync" alt="Come and Get Your Glory, page 1, chords" data-file="charts/glory-chords-1-17740520.bin"><img class="numbers" decoding="sync" alt="Come and Get Your Glory, page 1, numbers" data-file="charts/glory-numbers-1-94886458.bin"></div>
+<div class="page"><img class="chords" decoding="sync" alt="Come and Get Your Glory, page 2, chords" data-file="charts/glory-chords-2-9ac3944b.bin"><img class="numbers" decoding="sync" alt="Come and Get Your Glory, page 2, numbers" data-file="charts/glory-numbers-2-5d49e742.bin"></div>
+<div class="page"><img class="chords" decoding="sync" alt="Come and Get Your Glory, page 3, chords" data-file="charts/glory-chords-3-77fd09c0.bin"><img class="numbers" decoding="sync" alt="Come and Get Your Glory, page 3, numbers" data-file="charts/glory-numbers-3-c117b837.bin"></div>
+</section>
+<section id="witnessed" class="chords">
+<header><h2>I've Witnessed It</h2><span>Key F</span><select aria-label="Show"><option value="chords">Chords</option><option value="numbers">Nashville numbers</option></select></header>
+<div class="page"><img class="chords" decoding="sync" alt="I've Witnessed It, page 1, chords" data-file="charts/witnessed-chords-1-b0d812ce.bin"><img class="numbers" decoding="sync" alt="I've Witnessed It, page 1, numbers" data-file="charts/witnessed-numbers-1-cf3b934e.bin"></div>
+<div class="page"><img class="chords" decoding="sync" alt="I've Witnessed It, page 2, chords" data-file="charts/witnessed-chords-2-28ae7252.bin"><img class="numbers" decoding="sync" alt="I've Witnessed It, page 2, numbers" data-file="charts/witnessed-numbers-2-a3396647.bin"></div>
+<div class="page"><img class="chords" decoding="sync" alt="I've Witnessed It, page 3, chords" data-file="charts/witnessed-chords-3-33aad465.bin"><img class="numbers" decoding="sync" alt="I've Witnessed It, page 3, numbers" data-file="charts/witnessed-numbers-3-a2a7ba7b.bin"></div>
+</section>
+<section id="forever" class="chords">
+<header><h2>Forever &amp; Amen</h2><span>Key G</span><select aria-label="Show"><option value="chords">Chords</option><option value="numbers">Nashville numbers</option></select></header>
+<div class="page"><img class="chords" decoding="sync" alt="Forever &amp; Amen, page 1, chords" data-file="charts/forever-chords-1-fda22ea3.bin"><img class="numbers" decoding="sync" alt="Forever &amp; Amen, page 1, numbers" data-file="charts/forever-numbers-1-7cc858e4.bin"></div>
+<div class="page"><img class="chords" decoding="sync" alt="Forever &amp; Amen, page 2, chords" data-file="charts/forever-chords-2-cfeaeac7.bin"><img class="numbers" decoding="sync" alt="Forever &amp; Amen, page 2, numbers" data-file="charts/forever-numbers-2-f25b1397.bin"></div>
+</section>
+<script>
+// The pictures are encrypted because this site is public and the charts are licensed.
+// The key is the part of the private link after the #, which is never sent to the server.
+const message = document.getElementById('message')
+const storage = {
+  get(name) { try { return localStorage.getItem(name) } catch (e) { return null } },
+  set(name, value) { try { localStorage.setItem(name, value) } catch (e) { /* Not remembered next time. */ } },
+}
+
+document.querySelectorAll('select').forEach(select => {
+  const section = select.closest('section')
+  select.value = storage.get(section.id) || 'chords'
+  section.className = select.value
+  select.onchange = () => {
+    section.className = select.value
+    storage.set(section.id, select.value)
+  }
+})
+
+// Keep the same place on screen when the iPad turns, which resizes the pages, and after a reload.
+let fullHeight = document.body.scrollHeight
+let place = history.state ? history.state.place : 0 // How far down the whole page, from 0 to 1.
+const returnToPlace = () => scrollTo(0, place * fullHeight)
+history.scrollRestoration = 'manual'
+returnToPlace()
+addEventListener('scroll', () => { if (document.body.scrollHeight === fullHeight) place = scrollY / fullHeight })
+addEventListener('resize', () => {
+  if (document.body.scrollHeight === fullHeight) return
+  fullHeight = document.body.scrollHeight
+  returnToPlace()
+})
+const savePlace = () => history.replaceState({ place }, '')
+addEventListener('pagehide', savePlace)
+document.addEventListener('visibilitychange', savePlace)
+
+async function load(image, key) {
+  const response = await fetch(image.dataset.file)
+  if (!response.ok) throw new Error(response.status)
+  const file = new Uint8Array(await response.arrayBuffer())
+  const picture = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: file.subarray(0, 12) }, key, file.subarray(12))
+  image.src = URL.createObjectURL(new Blob([picture], { type: 'image/png' }))
+}
+
+async function start() {
+  const text = location.hash.slice(1) || storage.get('key')
+  if (!text) {
+    message.textContent = 'Open your private link once on this device to see the charts.'
+    return
+  }
+  let key
+  try {
+    const secret = Uint8Array.from(atob(text.replace(/-/g, '+').replace(/_/g, '/')), letter => letter.charCodeAt(0))
+    key = await crypto.subtle.importKey('raw', secret, 'AES-GCM', false, ['decrypt'])
+  } catch (error) {
+    message.textContent = 'This link is incomplete. Open the full private link again.'
+    return
+  }
+  // The pictures on show come first, from the top down. The hidden ones follow.
+  const images = Array.from(document.images)
+  const shown = images.filter(image => image.offsetParent)
+  for (const image of shown.concat(images.filter(image => !shown.includes(image)))) {
+    while (!image.src) {
+      try {
+        await load(image, key)
+        message.textContent = ''
+        storage.set('key', text)
+      } catch (error) {
+        if (error.name === 'OperationError') {
+          message.textContent = 'This link does not open these charts. Open the full private link again.'
+          return
+        }
+        message.textContent = 'The connection dropped. Trying again…'
+        await new Promise(resolve => setTimeout(resolve, 2000))
+      }
+    }
+  }
+}
+start()
+</script>
 </body>
 </html>

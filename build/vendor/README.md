@@ -1,5 +1,7 @@
 # Vendored files
 
+Used only to build the site. None of this is sent to the iPad.
+
 Unmodified copies from the npm registry.
 
 | Files | Package | Licence |
