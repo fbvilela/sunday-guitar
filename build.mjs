@@ -3,8 +3,8 @@
 // Each page becomes two finished pictures, chords and numbers. They are encrypted, as the site is public.
 // The key stays in ~/.config/sunday-guitar/key and is the end of the private link.
 import assert from 'node:assert/strict'
-import { createHash, webcrypto } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { webcrypto } from 'node:crypto'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { extname } from 'node:path'
 import { crc32, deflateSync } from 'node:zlib'
@@ -127,21 +127,25 @@ async function renderChart(path) {
   return [id, pictures]
 }
 
-async function encrypt(name, bytes) {
+async function encrypt(bytes) {
   const iv = webcrypto.getRandomValues(new Uint8Array(12))
-  const file = Buffer.concat([iv, Buffer.from(await webcrypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes))])
-  // The hash gives a changed picture a new address, so browsers never show an old copy.
-  const path = `charts/${name}-${createHash('sha256').update(file).digest('hex').slice(0, 8)}.bin`
-  writeFileSync(`docs/${path}`, file)
-  return path
+  return Buffer.concat([iv, Buffer.from(await webcrypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes))]).toString('base64')
 }
 
 const charts = new Map(await Promise.all(process.argv.slice(2).map(renderChart)))
-await browser.close()
 for (const { id, title } of songs) assert.ok(charts.has(id), `the PDF for ${title} is missing`)
 
-rmSync('docs/charts', { recursive: true, force: true })
-mkdirSync('docs/charts')
+// Plain PDFs of the set, to keep on the iPad in case the internet is down. dist/ is not published.
+mkdirSync('dist', { recursive: true })
+await Promise.all(['chords', 'numbers'].map(async mode => {
+  const page = await browser.newPage()
+  const pictures = songs.flatMap(({ id }) => charts.get(id)[mode])
+  await page.setContent('<style>@page { size: 612pt 792pt; margin: 0 } body { margin: 0 } img { display: block; width: 612pt; height: 792pt; break-after: page } img:last-child { break-after: auto }</style>' +
+    pictures.map(picture => `<img src="data:image/png;base64,${picture.toString('base64')}">`).join(''))
+  await page.pdf({ path: `dist/Sunday set - ${mode}.pdf`, preferCSSPageSize: true, printBackground: true })
+}))
+await browser.close()
+
 let html = ''
 for (const { id, title, key } of songs) {
   const { chords, numbers } = charts.get(id)
@@ -149,9 +153,9 @@ for (const { id, title, key } of songs) {
 <header><h2>${title.replace('&', '&amp;')}</h2><span>Key ${key}</span><select aria-label="Show"><option value="chords">Chords</option><option value="numbers">Nashville numbers</option></select></header>
 `
   for (const i of chords.keys()) {
-    const image = async (mode, picture) => `<img class="${mode}" decoding="sync" alt="${title.replace('&', '&amp;')}, page ${i + 1}, ${mode}" data-file="${await encrypt(`${id}-${mode}-${i + 1}`, picture)}">`
+    const image = async (mode, picture) => `<img class="${mode}" decoding="sync" alt="${title.replace('&', '&amp;')}, page ${i + 1}, ${mode}" data-picture="${await encrypt(picture)}">`
     html += `<div class="page">${await image('chords', chords[i])}${await image('numbers', numbers[i])}</div>\n`
   }
   html += '</section>\n'
 }
-writeFileSync('docs/index.html', readFileSync('build/template.html', 'utf8').replace('<!-- songs -->\n', () => html))
+writeFileSync('docs/index.html', readFileSync('build/template.html', 'utf8').replace('<!-- songs -->\n', () => html).replace('<!-- time -->', new Date().toLocaleString('en-AU')))

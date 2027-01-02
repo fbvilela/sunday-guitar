@@ -19,11 +19,12 @@ async function visit(browser, { address = link, viewport = portrait, prepare = (
   page.on('pageerror', error => { throw error })
   page.on('request', request => {
     assert.ok(!request.url().includes(key) || request.isNavigationRequest(), 'the key left the page')
-    assert.ok(request.url().startsWith('blob:') || request.url().startsWith(url), 'a request left the site')
+    assert.ok(request.url().startsWith('data:') || request.isNavigationRequest(), 'the page asked for another file')
   })
   await prepare(page)
   await page.goto(address)
   const loaded = () => page.waitForFunction(() => document.images.length && [...document.images].every(image => image.naturalWidth === 2040 && image.naturalHeight === 2640))
+  page.setDefaultTimeout(20000)
   const says = text => page.locator('#message').filter({ hasText: text }).waitFor()
   return { page, loaded, says, sections: await page.locator('section').all() }
 }
@@ -86,12 +87,6 @@ async function checkProblems(browser) {
   await (await visit(browser, { address: url })).says('Open your private link once')
   await (await visit(browser, { address: link.slice(0, -5) })).says('This link is incomplete')
   await (await visit(browser, { address: `${url}#${'A'.repeat(43)}` })).says('This link does not open these charts')
-  // A dropped connection recovers without a reload.
-  let drops = 2
-  const dropped = await visit(browser, { prepare: page => page.route(/charts\//, route => drops-- > 0 ? route.abort() : route.continue()) })
-  await dropped.says('Trying again')
-  await dropped.loaded()
-  assert.equal(await dropped.page.locator('#message').textContent(), '')
   const blocked = await visit(browser, { prepare: page => page.addInitScript(() => {
     Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked') } })
   }) })
