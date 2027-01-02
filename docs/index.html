@@ -102,14 +102,12 @@ async function start() {
     message.textContent = 'This link is incomplete. Open the full private link again.'
     return
   }
-  // The pictures on show come first, from the top down. The hidden ones follow.
-  const images = Array.from(document.images)
-  const shown = images.filter(image => image.offsetParent)
-  for (const image of shown.concat(images.filter(image => !shown.includes(image)))) {
+  let retrying = 0
+  const show = async image => {
     while (!image.src) {
       try {
         await load(image, key)
-        message.textContent = ''
+        if (!retrying) message.textContent = ''
         storage.set('key', text)
       } catch (error) {
         if (error.name === 'OperationError') {
@@ -117,10 +115,17 @@ async function start() {
           return
         }
         message.textContent = 'The connection dropped. Trying again…'
+        retrying++
         await new Promise(resolve => setTimeout(resolve, 2000))
+        retrying--
       }
     }
   }
+  // The pictures on show come first. The hidden ones follow.
+  const images = Array.from(document.images)
+  const shown = images.filter(image => image.offsetParent)
+  await Promise.all(shown.map(show))
+  await Promise.all(images.map(show))
 }
 start()
 </script>
